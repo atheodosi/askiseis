@@ -1,0 +1,2732 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Οπτικοποίηση Μαραθωνίου Αθήνας (ΓΛΩΣΣΑ) - Καταμέτρηση Χωρών</title>
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & THEMES (100% OFFLINE NATIVE STYLES)
+       ========================================================================== */
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-bg: #dbeafe;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --purple: #7c3aed;
+      --purple-bg: #ede9fe;
+      --code-bg: #0f172a;
+      --code-text: #f8fafc;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+    }
+
+    body.dark {
+      --bg-app: #090d16;
+      --bg-card: #111827;
+      --bg-subtle: #1e293b;
+      --border: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-bg: rgba(59, 130, 246, 0.22);
+      --success: #22c55e;
+      --success-bg: rgba(22, 163, 74, 0.22);
+      --danger: #ef4444;
+      --danger-bg: rgba(220, 38, 38, 0.22);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.22);
+      --purple: #a78bfa;
+      --purple-bg: rgba(124, 58, 237, 0.25);
+      --code-bg: #060a12;
+      --code-text: #f1f5f9;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* ==========================================================================
+       2. TOP HEADER BAR
+       ========================================================================== */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid #334155;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .header-title {
+      font-size: 1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .header-sub {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.18);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .header-select-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    header select,
+    header button {
+      background-color: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    header select:hover,
+    header button:hover {
+      background-color: #334155;
+      border-color: #64748b;
+    }
+
+    /* ==========================================================================
+       3. CONTROL BAR
+       ========================================================================== */
+    .control-bar {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 7px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .action-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .speed-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .speed-group select {
+      padding: 5px 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .btn {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.81rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.1s ease, background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover:not(:disabled) { background-color: var(--primary-hover); }
+
+    .btn-secondary {
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover:not(:disabled) { background-color: var(--border); }
+
+    /* ==========================================================================
+       3B. PROBLEM STATEMENT BANNER
+       ========================================================================== */
+    .problem-banner {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      padding: 6px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      font-size: 0.81rem;
+      line-height: 1.35;
+    }
+
+    .problem-badge {
+      background-color: var(--primary-bg);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .problem-text {
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       4. MAIN SPLIT AREA (50% CODE + 50% VERTICAL ARRAY COLUMNS)
+       ========================================================================== */
+    .main-split {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+      min-height: 0;
+      padding: 10px 16px;
+      gap: 14px;
+      transition: gap 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .main-split.code-hidden {
+      gap: 0;
+    }
+
+    .panel {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      height: 100%;
+      min-height: 0;
+    }
+
+    #codePanel {
+      width: calc(50% - 7px);
+      flex-shrink: 0;
+      opacity: 1;
+      transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                  opacity 0.25s ease,
+                  border-width 0.35s ease;
+    }
+
+    .main-split.code-hidden #codePanel {
+      width: 0;
+      opacity: 0;
+      border-width: 0;
+      overflow: hidden;
+    }
+
+    #vizPanel {
+      flex: 1;
+      width: calc(50% - 7px);
+      min-width: 0;
+    }
+
+    .panel-header {
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 7px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .panel-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .panel-header-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-sm {
+      padding: 3px 8px;
+      font-size: 0.74rem;
+      border-radius: 7px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-sm:hover {
+      border-color: var(--primary);
+    }
+
+    .btn-sm.active-edit {
+      background-color: var(--warning-bg);
+      border-color: var(--warning);
+    }
+
+    .btn-sm.apply-btn {
+      background-color: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .pill-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       5. LEFT PANEL: GLOSSA CODE VIEW & LIVE EDITOR
+       ========================================================================== */
+    .code-view {
+      flex: 1;
+      min-height: 0;
+      background-color: var(--code-bg);
+      color: var(--code-text);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 6px 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .code-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5px 10px;
+      border-left: 4px solid transparent;
+      min-height: 19px;
+      gap: 6px;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .code-line-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: pre;
+    }
+
+    .line-num {
+      color: #64748b;
+      user-select: none;
+      min-width: 19px;
+      text-align: right;
+      font-size: 0.69rem;
+    }
+
+    .kw { color: #60a5fa; font-weight: 700; }
+    .kw-loop { color: #38bdf8; font-weight: 700; }
+    .kw-else { color: #f472b6; font-weight: 700; }
+    .str { color: #4ade80; }
+    .num { color: #fbbf24; }
+    .bool { color: #fb923c; font-weight: 700; }
+    .cmt { color: #94a3b8; font-style: italic; }
+
+    .eval-badge {
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .code-line.is-checking {
+      background-color: rgba(245, 158, 11, 0.24);
+      border-left-color: #f59e0b;
+    }
+    .badge-checking { background-color: #f59e0b; color: #0f172a; }
+
+    .code-line.is-false {
+      background-color: rgba(239, 68, 68, 0.18);
+      border-left-color: #ef4444;
+    }
+    .badge-false { background-color: #ef4444; color: #ffffff; }
+
+    .code-line.is-true {
+      background-color: rgba(34, 197, 94, 0.24);
+      border-left-color: #22c55e;
+    }
+    .badge-true { background-color: #22c55e; color: #052e16; }
+
+    .code-line.is-exec {
+      background-color: rgba(59, 130, 246, 0.22);
+      border-left-color: #3b82f6;
+    }
+    .badge-exec { background-color: #3b82f6; color: #ffffff; }
+
+    .code-line.is-post {
+      background-color: rgba(168, 85, 247, 0.25);
+      border-left-color: #a855f7;
+    }
+    .badge-post { background-color: #a855f7; color: #ffffff; }
+
+    /* Live GLOSSA Code Editor */
+    .editor-view {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      flex-direction: column;
+      background-color: var(--code-bg);
+      padding: 10px;
+      gap: 8px;
+    }
+
+    .editor-view.visible {
+      display: flex;
+    }
+
+    #codeEditor {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      background-color: #09111e;
+      color: #f8fafc;
+      border: 1.5px solid #334155;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      line-height: 1.45;
+      resize: none;
+      outline: none;
+      white-space: pre;
+      overflow: auto;
+      tab-size: 2;
+    }
+
+    #codeEditor:focus {
+      border-color: var(--primary);
+    }
+
+    .editor-status {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background-color: rgba(59, 130, 246, 0.15);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      flex-shrink: 0;
+    }
+
+    .editor-status.error {
+      background-color: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border-color: #ef4444;
+    }
+
+    .editor-status.success {
+      background-color: rgba(34, 197, 94, 0.2);
+      color: #86efac;
+      border-color: #22c55e;
+    }
+
+    /* ==========================================================================
+       6. RIGHT PANEL: COMPARISON TOP BAR + 3 VERTICAL ARRAYS (i, j, κ)
+       ========================================================================== */
+    .viz-body {
+      flex: 1;
+      min-height: 0;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      overflow: hidden;
+    }
+
+    /* Inline Countries / Country Codes Editor Drawer */
+    .countries-editor-bar {
+      display: none;
+      background-color: var(--bg-subtle);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      padding: 7px 10px;
+      gap: 7px;
+      align-items: center;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .countries-editor-bar.visible {
+      display: flex;
+    }
+
+    .countries-editor-bar input {
+      flex: 1;
+      min-width: 190px;
+      padding: 5px 9px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      outline: none;
+    }
+
+    .countries-editor-msg {
+      width: 100%;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .countries-editor-msg.err {
+      color: var(--danger);
+    }
+
+    /* Narration Banner */
+    .narration-banner {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 5px 12px;
+      flex-shrink: 0;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .narration-banner.st-warn { border-left-color: var(--warning); background-color: var(--warning-bg); }
+    .narration-banner.st-false { border-left-color: var(--danger); background-color: var(--danger-bg); }
+    .narration-banner.st-true { border-left-color: var(--success); background-color: var(--success-bg); }
+    .narration-banner.st-purple { border-left-color: var(--purple); background-color: var(--purple-bg); }
+
+    .narration-title {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .narration-desc {
+      font-size: 0.79rem;
+      margin-top: 1px;
+    }
+
+    /* Variables Watch Strip */
+    .vars-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .var-card {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .var-name {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .var-val {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    /* Top Horizontal Comparison Bar (above the 3 arrays) */
+    .bridge-card {
+      width: 100%;
+      background-color: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      transition: all 0.25s ease;
+    }
+
+    .bridge-card.st-checking { border-color: var(--warning); background-color: var(--warning-bg); }
+    .bridge-card.st-match { border-color: var(--success); background-color: var(--success-bg); }
+    .bridge-card.st-new { border-color: var(--purple); background-color: var(--purple-bg); }
+
+    .bridge-main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .bridge-label {
+      font-size: 0.69rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .bridge-pill {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px 10px;
+      font-size: 0.79rem;
+      font-weight: 800;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 185px;
+    }
+
+    .bridge-op {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 900;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .bridge-foot {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    /* Three Parallel Vertical Columns Grid (Always Side-by-Side & Row-Aligned) */
+    .columns-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .columns-headers {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 6px;
+      padding: 6px 6px 5px 6px;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .col-header {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .columns-scroll-wrap {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 5px 6px;
+    }
+
+    .columns-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 6px;
+      align-items: start;
+    }
+
+    .array-col-box {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    /* Row inside Vertical Arrays (Fixed height for exact horizontal alignment) */
+    .arr-row-item {
+      display: grid;
+      grid-template-columns: 30px 20px minmax(0, 1fr);
+      align-items: center;
+      gap: 4px;
+      height: 24px;
+      padding: 0 5px;
+      border-radius: 6px;
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border);
+      font-size: 0.74rem;
+      transition: all 0.2s ease;
+    }
+
+    .arr-row-item.counts-row {
+      grid-template-columns: 26px 20px minmax(0, 1fr);
+    }
+
+    .arr-row-item.is-empty {
+      background-color: transparent;
+      border-style: dashed;
+      opacity: 0.42;
+    }
+
+    .arr-row-item.is-done-athlete {
+      opacity: 0.52;
+      background-color: var(--bg-subtle);
+    }
+
+    .arr-row-item.is-active-i {
+      border-color: var(--primary);
+      background-color: var(--primary-bg);
+      font-weight: 800;
+      transform: translateX(2px);
+    }
+
+    .arr-row-item.is-checking-j {
+      border-color: var(--warning);
+      background-color: var(--warning-bg);
+      font-weight: 800;
+    }
+
+    .arr-row-item.is-match-j {
+      border-color: var(--success);
+      background-color: var(--success-bg);
+      font-weight: 800;
+    }
+
+    .arr-row-item.is-new-k {
+      border-color: var(--purple);
+      background-color: var(--purple-bg);
+      font-weight: 800;
+    }
+
+    .ptr-cell {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 2px;
+    }
+
+    .ptr-badge {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      font-weight: 800;
+      padding: 1px 4px;
+      border-radius: 999px;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .ptr-i { background-color: var(--primary); }
+    .ptr-j { background-color: var(--warning); color: #0f172a; }
+    .ptr-k { background-color: var(--purple); }
+
+    .idx-cell {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .val-cell {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 600;
+    }
+
+    .count-cell {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-align: center;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 0 4px;
+    }
+
+    .arr-row-item.is-match-j .count-cell {
+      background-color: var(--success);
+      color: #ffffff;
+      border-color: var(--success);
+    }
+
+    .arr-row-item.is-new-k .count-cell {
+      background-color: var(--purple);
+      color: #ffffff;
+      border-color: var(--purple);
+    }
+
+    /* Bottom Output Console */
+    .output-box {
+      background-color: #090d16;
+      color: #4ade80;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      border-radius: 10px;
+      padding: 6px 10px;
+      border: 1px solid #334155;
+      height: 58px;
+      overflow-y: auto;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .output-placeholder {
+      color: #64748b;
+      font-style: italic;
+    }
+
+    @media (max-width: 680px) {
+      body { height: auto; overflow: auto; }
+      .main-split { flex-direction: column; }
+      #codePanel, #vizPanel { width: 100%; }
+      #codePanel { height: 380px; }
+      .columns-scroll-wrap { max-height: 360px; }
+      .vars-strip { grid-template-columns: repeat(3, 1fr); }
+      .bridge-card { flex-wrap: wrap; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       TOP HEADER BAR
+       ======================================================================== -->
+  <header>
+    <div class="header-title">
+      <span>🏃</span>
+      <span>Μαραθώνιος Αθήνας (ΓΛΩΣΣΑ)</span>
+      <span class="header-sub" id="headerSubBadge">Ενδεικτικά N = 20 (Άσκηση: 15.000)</span>
+    </div>
+
+    <div class="header-controls">
+      <div class="header-select-group">
+        <label for="implSelect">Υλοποίηση:</label>
+        <select id="implSelect" onchange="onImplChange(this.value)">
+          <option value="while">Εμφωλευμένη ΟΣΟ</option>
+          <option value="for">Εμφωλευμένη ΓΙΑ</option>
+        </select>
+      </div>
+
+      <div class="header-select-group">
+        <label for="datasetSelect">Δείγμα Αθλητών:</label>
+        <select id="datasetSelect" onchange="onDatasetChange(this.value)">
+          <option value="balanced">Μικτός Μαραθώνιος (8 χώρες)</option>
+          <option value="few">Πολλές επαναλήψεις (4 χώρες)</option>
+          <option value="random">🎲 Νέο τυχαίο δείγμα</option>
+        </select>
+      </div>
+
+      <button type="button" id="themeBtn" onclick="toggleTheme()">🌙 Σκούρο</button>
+      <button type="button" id="hideCodeBtn" onclick="toggleCodePanel()">👁️ Απόκρυψη Κώδικα</button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       PROBLEM STATEMENT BANNER
+       ======================================================================== -->
+  <div class="problem-banner">
+    <span class="problem-badge">📌 Εκφώνηση</span>
+    <span class="problem-text">
+      Στον πρόσφατο κλασικό Μαραθώνιο της Αθήνας έτρεξαν <strong>15.000 αθλητές</strong> από διάφορες χώρες. Να γράψετε αλγόριθμο σε ψευδογλώσσα που να διαβάζει τη χώρα κάθε αθλητή και να εμφανίζει το πλήθος των αθλητών κάθε χώρας.
+    </span>
+  </div>
+
+  <!-- ========================================================================
+       CONTROL BAR
+       ======================================================================== -->
+  <div class="control-bar">
+    <div class="action-group">
+      <button type="button" class="btn btn-primary" id="stepBtn" onclick="stepNext()">▶ Επόμενο Βήμα</button>
+      <button type="button" class="btn btn-secondary" id="nextAthBtn" onclick="jumpNextAthlete()">⏭ Επόμενος Αθλητής</button>
+      <button type="button" class="btn btn-secondary" id="autoBtn" onclick="toggleAuto()">⏩ Αυτόματα</button>
+      <button type="button" class="btn btn-secondary" id="resetBtn" onclick="resetSim()">↺ Επαναφορά</button>
+    </div>
+
+    <div class="action-group">
+      <div class="speed-group">
+        <label for="arraySizeSelect">Μέγεθος Πίνακα (Ν):</label>
+        <select id="arraySizeSelect" onchange="onArraySizeChange(this.value)">
+          <option value="5">5 αθλητές</option>
+          <option value="10">10 αθλητές</option>
+          <option value="15">15 αθλητές</option>
+          <option value="20" selected>20 αθλητές</option>
+          <option value="25">25 αθλητές</option>
+          <option value="30">30 αθλητές</option>
+        </select>
+      </div>
+
+      <div class="speed-group">
+        <label for="speedSelect">Ταχύτητα:</label>
+        <select id="speedSelect" onchange="updateAutoSpeed()">
+          <option value="900">Αργά</option>
+          <option value="450" selected>Κανονικά</option>
+          <option value="160">Γρήγορα</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MAIN SPLIT AREA
+       ======================================================================== -->
+  <main class="main-split" id="mainSplit">
+    <!-- LEFT PANEL: COLLAPSIBLE & EDITABLE GLOSSA CODE -->
+    <section class="panel" id="codePanel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <span>💻</span>
+          <span>Αλγόριθμος (ΓΛΩΣΣΑ)</span>
+        </div>
+        <div class="panel-header-btns">
+          <button type="button" class="btn-sm" id="editCodeBtn" onclick="toggleCodeEditor()">✏️ Επεξεργασία</button>
+          <button type="button" class="btn-sm apply-btn" id="applyCodeBtn" onclick="applyEditedCode()">✅ Εφαρμογή</button>
+          <span class="pill-badge" id="stepCounter">0 / 0</span>
+        </div>
+      </div>
+
+      <div class="code-view" id="codeView"></div>
+
+      <div class="editor-view" id="editorView">
+        <div class="editor-status" id="editorStatus">
+          Επεξεργαστείτε τον κώδικα σε ΓΛΩΣΣΑ (συνθήκες, δείκτες i/j/κ, εντολές) και πατήστε «✅ Εφαρμογή».
+        </div>
+        <textarea id="codeEditor" spellcheck="false" aria-label="Επεξεργαστής κώδικα ΓΛΩΣΣΑ"></textarea>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL: TOP COMPARISON + 3 VERTICAL ARRAYS -->
+    <section class="panel" id="vizPanel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <span>📊</span>
+          <span>Τρεις Παράλληλοι Πίνακες</span>
+        </div>
+        <div class="panel-header-btns">
+          <button type="button" class="btn-sm" id="editCountriesBtn" onclick="toggleCountriesEditor()">✏️ Επεξεργασία Χωρών</button>
+          <span class="pill-badge" id="summaryBadge">Αθλητές: 20 • Χώρες (κ): 0</span>
+        </div>
+      </div>
+
+      <div class="viz-body">
+        <!-- Inline Countries / Country Codes Editor Drawer -->
+        <div class="countries-editor-bar" id="countriesEditorBar">
+          <input type="text" id="countriesEditorInput" placeholder="π.χ. Ελλάδα, Κένυα, GR, IT, FR..." aria-label="Χώρες ή κωδικοί χωρών αθλητών">
+          <button type="button" class="btn-sm apply-btn" onclick="applyCustomCountries()">✅ Εφαρμογή</button>
+          <button type="button" class="btn-sm" onclick="loadIsoCodesPreset()">🏷️ Κωδικοί Χωρών (GR, KE...)</button>
+          <div class="countries-editor-msg" id="countriesEditorMsg">Εισάγετε 4 έως 30 ονόματα ή κωδικούς χωρών χωρισμένους με κόμμα.</div>
+        </div>
+
+        <!-- Narration Banner -->
+        <div class="narration-banner" id="narrationBanner">
+          <div class="narration-title" id="narrationTitle">ΕΤΟΙΜΟΙ ΓΙΑ ΕΚΤΕΛΕΣΗ</div>
+          <div class="narration-desc" id="narrationDesc">
+            Πατήστε <strong>«▶ Επόμενο Βήμα»</strong> για να διαβαστούν οι 20 αθλητές και να ξεκινήσει η καταμέτρηση ανά χώρα.
+          </div>
+        </div>
+
+        <!-- Live Variables Strip -->
+        <div class="vars-strip">
+          <div class="var-card">
+            <span class="var-name">i (Αθλητής)</span>
+            <span class="var-val" id="vI" style="color:var(--primary);">-</span>
+          </div>
+          <div class="var-card">
+            <span class="var-name">ΑΘΛΗΤΕΣ[i]</span>
+            <span class="var-val" id="vAth">-</span>
+          </div>
+          <div class="var-card">
+            <span class="var-name">j (Έλεγχος)</span>
+            <span class="var-val" id="vJ" style="color:var(--warning);">-</span>
+          </div>
+          <div class="var-card">
+            <span class="var-name">κ (Γεμάτες)</span>
+            <span class="var-val" id="vK" style="color:var(--purple);">0</span>
+          </div>
+          <div class="var-card">
+            <span class="var-name">βρεθηκε</span>
+            <span class="var-val" id="vFound">-</span>
+          </div>
+        </div>
+
+        <!-- TOP COMPARISON BAR (ABOVE THE 3 ARRAYS) -->
+        <div class="bridge-card" id="bridgeCard">
+          <span class="bridge-label">🔍 Σύγκριση</span>
+          <div class="bridge-main">
+            <span class="bridge-pill" id="bridgeLeft">ΑΘΛΗΤΕΣ[i]</span>
+            <div class="bridge-op" id="bridgeOp">?</div>
+            <span class="bridge-pill" id="bridgeRight">ΧΩΡΕΣ[j]</span>
+          </div>
+          <span class="bridge-foot" id="bridgeFoot">Αναμονή</span>
+        </div>
+
+        <!-- THREE PARALLEL VERTICAL ARRAYS STAGE -->
+        <div class="columns-stage">
+          <div class="columns-headers">
+            <div class="col-header">
+              <span>1. ΑΘΛΗΤΕΣ</span>
+              <span style="color:var(--primary);font-family:var(--font-mono);">i</span>
+            </div>
+            <div class="col-header">
+              <span>2. ΧΩΡΕΣ</span>
+              <span style="color:var(--purple);font-family:var(--font-mono);">j, κ</span>
+            </div>
+            <div class="col-header">
+              <span>3. ΠΛΗΘΟΣ</span>
+              <span style="color:var(--success);font-family:var(--font-mono);">j, κ</span>
+            </div>
+          </div>
+
+          <div class="columns-scroll-wrap">
+            <div class="columns-grid">
+              <div class="array-col-box" id="athletesCol"></div>
+              <div class="array-col-box" id="countriesCol"></div>
+              <div class="array-col-box" id="countsCol"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Console Output (Loop 3: ΓΡΑΨΕ) -->
+        <div class="output-box" id="consoleBox">
+          <span class="output-placeholder">Οθόνη εξόδου (3η επανάληψη ΓΡΑΨΕ ΧΩΡΕΣ[j], ΠΛΗΘΟΣ[j])...</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* ==========================================================================
+       1. DATASETS, FLAGS & DEFAULT GLOSSA SOURCES
+       ========================================================================== */
+    const FLAGS = {
+      'Ελλάδα': '🇬🇷', 'GR': '🇬🇷',
+      'Κένυα': '🇰🇪', 'KE': '🇰🇪',
+      'Ιταλία': '🇮🇹', 'IT': '🇮🇹',
+      'Γαλλία': '🇫🇷', 'FR': '🇫🇷',
+      'Γερμανία': '🇩🇪', 'DE': '🇩🇪',
+      'Ισπανία': '🇪🇸', 'ES': '🇪🇸',
+      'ΗΠΑ': '🇺🇸', 'US': '🇺🇸',
+      'Κύπρος': '🇨🇾', 'CY': '🇨🇾',
+      'Βρετανία': '🇬🇧', 'UK': '🇬🇧',
+      'Ολλανδία': '🇳🇱', 'NL': '🇳🇱'
+    };
+
+    const ARRAY_SIZE_POOLS = {
+      balanced: ['Ελλάδα', 'Κένυα', 'Ιταλία', 'Ελλάδα', 'Γαλλία', 'Ελλάδα', 'Γερμανία', 'Κένυα', 'Ισπανία', 'Ελλάδα', 'ΗΠΑ', 'Ιταλία', 'Ελλάδα', 'Κένυα', 'Γαλλία', 'Ελλάδα', 'Ισπανία', 'Γερμανία', 'ΗΠΑ', 'Ελλάδα'],
+      few: ['Ελλάδα', 'Κένυα', 'Ελλάδα', 'Ιταλία', 'Ελλάδα', 'Γαλλία', 'Κένυα', 'Ελλάδα', 'Ιταλία', 'Ελλάδα', 'Γαλλία', 'Ελλάδα', 'Κένυα', 'Ελλάδα', 'Ιταλία', 'Ελλάδα', 'Γαλλία', 'Ελλάδα', 'Κένυα', 'Ελλάδα'],
+      randomPool: ['Ελλάδα', 'Κένυα', 'Ιταλία', 'Γαλλία', 'Γερμανία', 'Ισπανία', 'ΗΠΑ', 'Κύπρος', 'Βρετανία', 'Ολλανδία'],
+      isoPool: ['GR', 'KE', 'IT', 'GR', 'FR', 'GR', 'DE', 'KE', 'ES', 'GR', 'US', 'IT', 'GR', 'KE', 'FR', 'GR', 'ES', 'DE', 'US', 'GR']
+    };
+
+    let currentImpl = 'while'; // 'while' | 'for'
+    let athletes = [...ARRAY_SIZE_POOLS.balanced];
+    let currentSourceLines = [];
+    let parsedProgram = null;
+    let steps = [];
+    let stepIdx = -1;
+    let autoInterval = null;
+    let isDark = false;
+    let isCodeHidden = false;
+    let isCodeEditing = false;
+    let isCountriesEditorOpen = false;
+
+    function getDefaultGlossaSource(n, impl = currentImpl) {
+      if (impl === 'for') {
+        return [
+          'ΠΡΟΓΡΑΜΜΑ Μαραθωνιος_Αθηνας_ΓΙΑ',
+          'ΣΤΑΘΕΡΕΣ',
+          `  Ν = ${n}  ! (Στην άσκηση: Ν = 15000 αθλητές)`,
+          'ΜΕΤΑΒΛΗΤΕΣ',
+          `  ΧΑΡΑΚΤΗΡΕΣ: ΑΘΛΗΤΕΣ[${n}], ΧΩΡΕΣ[${n}]`,
+          `  ΑΚΕΡΑΙΕΣ: ΠΛΗΘΟΣ[${n}], i, j, κ`,
+          '  ΛΟΓΙΚΕΣ: βρεθηκε',
+          'ΑΡΧΗ',
+          '  ! 1η Επανάληψη: Διαβάζει τη χώρα κάθε αθλητή & μηδενίζει τον πίνακα ΠΛΗΘΟΣ',
+          '  ΓΙΑ i ΑΠΟ 1 ΜΕΧΡΙ Ν',
+          '    ΔΙΑΒΑΣΕ ΑΘΛΗΤΕΣ[i]',
+          '    ΠΛΗΘΟΣ[i] <- 0',
+          '  ΤΕΛΟΣ_ΕΠΑΝΑΛΗΨΗΣ',
+          '  κ <- 0  ! Πλήθος μοναδικών χωρών (μέχρι πού είναι γεμάτος ο πίνακας)',
+          '  ! 2η Επανάληψη: Διατρέχει όλους τους αθλητές i από 1 έως Ν',
+          '  ΓΙΑ i ΑΠΟ 1 ΜΕΧΡΙ Ν',
+          '    βρεθηκε <- ΨΕΥΔΗΣ',
+          '    ! Εμφωλευμένη ΓΙΑ: Ελέγχει σειριακά όλες τις θέσεις 1..κ του πίνακα ΧΩΡΕΣ',
+          '    ΓΙΑ j ΑΠΟ 1 ΜΕΧΡΙ κ',
+          '      ΑΝ ΑΘΛΗΤΕΣ[i] = ΧΩΡΕΣ[j] ΤΟΤΕ',
+          '        ΠΛΗΘΟΣ[j] <- ΠΛΗΘΟΣ[j] + 1',
+          '        βρεθηκε <- ΑΛΗΘΗΣ',
+          '      ΤΕΛΟΣ_ΑΝ',
+          '    ΤΕΛΟΣ_ΕΠΑΝΑΛΗΨΗΣ',
+          '    ! Αν δεν βρέθηκε στον πίνακα ΧΩΡΕΣ, προστίθεται στη νέα θέση κ + 1',
+          '    ΑΝ ΟΧΙ βρεθηκε ΤΟΤΕ',
+          '      κ <- κ + 1',
+          '      ΧΩΡΕΣ[κ] <- ΑΘΛΗΤΕΣ[i]',
+          '      ΠΛΗΘΟΣ[κ] <- 1',
+          '    ΤΕΛΟΣ_ΑΝ',
+          '  ΤΕΛΟΣ_ΕΠΑΝΑΛΗΨΗΣ',
+          '  ! 3η Επανάληψη: Εμφανίζει κάθε χώρα και το πλήθος αθλητών της',
+          '  ΓΙΑ j ΑΠΟ 1 ΜΕΧΡΙ κ',
+          "    ΓΡΑΨΕ ΧΩΡΕΣ[j], ': ', ΠΛΗΘΟΣ[j], ' αθλητές'",
+          '  ΤΕΛΟΣ_ΕΠΑΝΑΛΗΨΗΣ',
+          'ΤΕΛΟΣ_ΠΡΟΓΡΑΜΜΑΤΟΣ'
+        ].join('\n');
+      }
+
+      return [
+        'ΠΡΟΓΡΑΜΜΑ Μαραθωνιος_Αθηνας_ΟΣΟ',
+        'ΣΤΑΘΕΡΕΣ',
+        `  Ν = ${n}  ! (Στην άσκηση: Ν = 15000 αθλητές)`,
+        'ΜΕΤΑΒΛΗΤΕΣ',
+        `  ΧΑΡΑΚΤΗΡΕΣ: ΑΘΛΗΤΕΣ[${n}], ΧΩΡΕΣ[${n}]`,
+        `  ΑΚΕΡΑΙΕΣ: ΠΛΗΘΟΣ[${n}], i, j, κ`,
+        '  ΛΟΓΙΚΕΣ: βρεθηκε',
+        'ΑΡΧΗ',
+        '  ! 1η Επανάληψη: Διαβάζει τη χώρα κάθε αθλητή & μηδενίζει τον πίνακα ΠΛΗΘΟΣ',
+        '  ΓΙΑ i ΑΠΟ 1 ΜΕΧΡΙ Ν',
+        '    ΔΙΑΒΑΣΕ ΑΘΛΗΤΕΣ[i]',
+        '    ΠΛΗΘΟΣ[i] <- 0',
+        '  ΤΕΛΟΣ_ΕΠΑΝΑΛΗΨΗΣ',
+        '  ! Καταχωρούμε την 1η χώρα απευθείας στην 1η θέση (ώστε να μην ελέγχουμε κενό πίνακα)',
+        '  ΧΩΡΕΣ[1] <- ΑΘΛΗΤΕΣ[1]',
+        '  ΠΛΗΘΟΣ[1] <- 1',
+        '  κ <- 1  ! Πλήθος μοναδικών χωρών (μέχρι πού είναι γεμάτος ο πίνακας)',
+        '  ! 2η Επανάληψη: Διατρέχει τους υπόλοιπους αθλητές i από 2 έως Ν',
+        '  ΓΙΑ i ΑΠΟ 2 ΜΕΧΡΙ Ν',
+        '    j <- 1',
+        '    βρεθηκε <- ΨΕΥΔΗΣ',
+        '    ! Εμφωλευμένη ΟΣΟ: Ελέγχει τις καταχωρημένες χώρες 1..κ (σταματά μόλις βρεθεί)',
+        '    ΟΣΟ j <= κ ΚΑΙ ΟΧΙ βρεθηκε ΕΠΑΝΑΛΑΒΕ',
+        '      ΑΝ ΑΘΛΗΤΕΣ[i] = ΧΩΡΕΣ[j] ΤΟΤΕ',
+        '        ΠΛΗΘΟΣ[j] <- ΠΛΗΘΟΣ[j] + 1',
+        '        βρεθηκε <- ΑΛΗΘΗΣ',
+        '      ΑΛΛΙΩΣ',
+        '        j <- j + 1',
+        '      ΤΕΛΟΣ_ΑΝ',
+        '    ΤΕΛΟΣ_ΕΠΑΝΑΛΗΨΗΣ',
+        '    ! Αν δεν βρέθηκε στον πίνακα ΧΩΡΕΣ, προστίθεται στη νέα θέση κ + 1',
+        '    ΑΝ ΟΧΙ βρεθηκε ΤΟΤΕ',
+        '      κ <- κ + 1',
+        '      ΧΩΡΕΣ[κ] <- ΑΘΛΗΤΕΣ[i]',
+        '      ΠΛΗΘΟΣ[κ] <- 1',
+        '    ΤΕΛΟΣ_ΑΝ',
+        '  ΤΕΛΟΣ_ΕΠΑΝΑΛΗΨΗΣ',
+        '  ! 3η Επανάληψη: Εμφανίζει κάθε χώρα και το πλήθος αθλητών της',
+        '  ΓΙΑ j ΑΠΟ 1 ΜΕΧΡΙ κ',
+        "    ΓΡΑΨΕ ΧΩΡΕΣ[j], ': ', ΠΛΗΘΟΣ[j], ' αθλητές'",
+        '  ΤΕΛΟΣ_ΕΠΑΝΑΛΗΨΗΣ',
+        'ΤΕΛΟΣ_ΠΡΟΓΡΑΜΜΑΤΟΣ'
+      ].join('\n');
+    }
+
+    /* ==========================================================================
+       2. SAFE COMMENT STRIPPER, TOKENIZER & GLOSSA PARSER
+       ========================================================================== */
+    function stripCommentsOutsideQuotes(line) {
+      let out = '';
+      let q = null;
+      for (let i = 0; i < line.length; i++) {
+        const c = line[i];
+        if (q) {
+          out += c;
+          if (c === q) q = null;
+        } else if (c === "'" || c === '"') {
+          q = c;
+          out += c;
+        } else if (c === '!' || (c === '/' && line[i + 1] === '/')) {
+          break;
+        } else {
+          out += c;
+        }
+      }
+      return out;
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function highlightGlossa(raw) {
+      let commentPart = '';
+      let codePart = raw;
+      let q = null;
+      for (let i = 0; i < raw.length; i++) {
+        const c = raw[i];
+        if (q) {
+          if (c === q) q = null;
+        } else if (c === "'" || c === '"') {
+          q = c;
+        } else if (c === '!' || (c === '/' && raw[i + 1] === '/')) {
+          codePart = raw.slice(0, i);
+          commentPart = raw.slice(i);
+          break;
+        }
+      }
+
+      let h = escapeHtml(codePart);
+      h = h.replace(/('[^']*'|"[^"]*")/g, '<span class="str">$1</span>');
+      h = h.replace(/(?<![A-Za-zΑ-Ωα-ωΆ-Ώά-ώ0-9_])(-?\d+(?:\.\d+)?)(?![A-Za-zΑ-Ωα-ωΆ-Ώά-ώ0-9_])/g, '<span class="num">$1</span>');
+      h = h.replace(/(?<![A-Za-zΑ-Ωα-ωΆ-Ώά-ώ0-9_])(ΑΛΗΘΗΣ|ΨΕΥΔΗΣ)(?![A-Za-zΑ-Ωα-ωΆ-Ώά-ώ0-9_])/g, '<span class="bool">$1</span>');
+      h = h.replace(/(?<![A-Za-zΑ-Ωα-ωΆ-Ώά-ώ0-9_])(ΠΡΟΓΡΑΜΜΑ|ΣΤΑΘΕΡΕΣ|ΜΕΤΑΒΛΗΤΕΣ|ΑΚΕΡΑΙΕΣ|ΠΡΑΓΜΑΤΙΚΕΣ|ΧΑΡΑΚΤΗΡΕΣ|ΛΟΓΙΚΕΣ|ΑΡΧΗ|ΔΙΑΒΑΣΕ|ΓΡΑΨΕ|ΑΝ|ΤΟΤΕ|ΤΕΛΟΣ_ΑΝ|ΤΕΛΟΣ_ΠΡΟΓΡΑΜΜΑΤΟΣ|ΚΑΙ|Ή|Η|ΟΧΙ|DIV|MOD)(?![A-Za-zΑ-Ωα-ωΆ-Ώά-ώ0-9_])/g, '<span class="kw">$1</span>');
+      h = h.replace(/(?<![A-Za-zΑ-Ωα-ωΆ-Ώά-ώ0-9_])(ΓΙΑ|ΑΠΟ|ΜΕΧΡΙ|ΜΕ|ΒΗΜΑ|ΟΣΟ|ΕΠΑΝΑΛΑΒΕ|ΤΕΛΟΣ_ΕΠΑΝΑΛΗΨΗΣ)(?![A-Za-zΑ-Ωα-ωΆ-Ώά-ώ0-9_])/g, '<span class="kw-loop">$1</span>');
+      h = h.replace(/(?<![A-Za-zΑ-Ωα-ωΆ-Ώά-ώ0-9_])(ΑΛΛΙΩΣ_ΑΝ|ΑΛΛΙΩΣ)(?![A-Za-zΑ-Ωα-ωΆ-Ώά-ώ0-9_])/g, '<span class="kw-else">$1</span>');
+
+      if (commentPart) {
+        h += `<span class="cmt">${escapeHtml(commentPart)}</span>`;
+      }
+      return h;
+    }
+
+    function tokenizeExpr(expr) {
+      const tokens = [];
+      let i = 0;
+      while (i < expr.length) {
+        const ch = expr[i];
+        if (/\s/.test(ch)) { i++; continue; }
+        if (ch === "'" || ch === '"') {
+          const quote = ch;
+          let str = '';
+          i++;
+          while (i < expr.length && expr[i] !== quote) str += expr[i++];
+          if (i >= expr.length) throw new Error(`Μη κλεισμένο αλφαριθμητικό (${quote}).`);
+          i++;
+          tokens.push({ type: 'STR', value: str });
+          continue;
+        }
+        const two = expr.slice(i, i + 2);
+        if (two === '<=' || two === '>=' || two === '<>') {
+          tokens.push({ type: 'OP', value: two });
+          i += 2;
+          continue;
+        }
+        if ('<>+-*/()[]='.includes(ch)) {
+          const t = (ch === '(' || ch === ')') ? 'PAREN' : ((ch === '[' || ch === ']') ? 'BRACKET' : 'OP');
+          tokens.push({ type: t, value: ch });
+          i++;
+          continue;
+        }
+        if (/[0-9]/.test(ch) || (ch === '.' && /[0-9]/.test(expr[i + 1] || ''))) {
+          let numStr = '';
+          while (i < expr.length && /[0-9.]/.test(expr[i])) numStr += expr[i++];
+          const val = Number(numStr);
+          if (Number.isNaN(val)) throw new Error(`Μη έγκυρος αριθμός: ${numStr}`);
+          tokens.push({ type: 'NUM', value: val });
+          continue;
+        }
+        if (/[A-Za-zΑ-Ωα-ωΆ-Ώά-ώ_]/.test(ch)) {
+          let id = '';
+          while (i < expr.length && /[A-Za-zΑ-Ωα-ωΆ-Ώά-ώ0-9_]/.test(expr[i])) id += expr[i++];
+          const up = id.toUpperCase();
+          if (up === 'ΚΑΙ' || up === 'AND') tokens.push({ type: 'LOGIC', value: 'AND' });
+          else if (up === 'Ή' || up === 'Η' || up === 'OR') tokens.push({ type: 'LOGIC', value: 'OR' });
+          else if (up === 'ΟΧΙ' || up === 'NOT') tokens.push({ type: 'NOT', value: 'NOT' });
+          else if (up === 'ΑΛΗΘΗΣ' || up === 'TRUE') tokens.push({ type: 'BOOL', value: true });
+          else if (up === 'ΨΕΥΔΗΣ' || up === 'FALSE') tokens.push({ type: 'BOOL', value: false });
+          else if (up === 'DIV' || up === 'MOD') tokens.push({ type: 'OP', value: up });
+          else tokens.push({ type: 'IDENT', value: id });
+          continue;
+        }
+        throw new Error(`Μη αναμενόμενος χαρακτήρας «${ch}».`);
+      }
+      return tokens;
+    }
+
+    function getMapValue(mapObj, name) {
+      if (Object.prototype.hasOwnProperty.call(mapObj, name)) return mapObj[name];
+      const low = name.toLowerCase();
+      for (const k of Object.keys(mapObj)) {
+        if (k.toLowerCase() === low) return mapObj[k];
+      }
+      return undefined;
+    }
+
+    function setMapValue(mapObj, name, val) {
+      const low = name.toLowerCase();
+      for (const k of Object.keys(mapObj)) {
+        if (k.toLowerCase() === low) {
+          mapObj[k] = val;
+          return;
+        }
+      }
+      mapObj[name] = val;
+    }
+
+    function evalExpr(expr, env, arrays) {
+      const tokens = tokenizeExpr(expr);
+      if (tokens.length === 0) throw new Error('Κενή έκφραση.');
+      let pos = 0;
+      const peek = () => tokens[pos] || null;
+      const next = () => tokens[pos++];
+
+      function parseOr() {
+        let left = parseAnd();
+        while (peek() && peek().type === 'LOGIC' && peek().value === 'OR') {
+          next();
+          const right = parseAnd();
+          left = Boolean(left) || Boolean(right);
+        }
+        return left;
+      }
+
+      function parseAnd() {
+        let left = parseNot();
+        while (peek() && peek().type === 'LOGIC' && peek().value === 'AND') {
+          next();
+          const right = parseNot();
+          left = Boolean(left) && Boolean(right);
+        }
+        return left;
+      }
+
+      function parseNot() {
+        if (peek() && peek().type === 'NOT') {
+          next();
+          return !Boolean(parseNot());
+        }
+        return parseCompare();
+      }
+
+      function parseCompare() {
+        let left = parseAdd();
+        while (peek() && peek().type === 'OP' && ['<', '<=', '>', '>=', '=', '<>'].includes(peek().value)) {
+          const op = next().value;
+          const right = parseAdd();
+          if (op === '<') left = left < right;
+          else if (op === '<=') left = left <= right;
+          else if (op === '>') left = left > right;
+          else if (op === '>=') left = left >= right;
+          else if (op === '=') left = left === right;
+          else if (op === '<>') left = left !== right;
+        }
+        return left;
+      }
+
+      function parseAdd() {
+        let left = parseMul();
+        while (peek() && peek().type === 'OP' && (peek().value === '+' || peek().value === '-')) {
+          const op = next().value;
+          const right = parseMul();
+          left = op === '+' ? (left + right) : (left - right);
+        }
+        return left;
+      }
+
+      function parseMul() {
+        let left = parseUnary();
+        while (peek() && peek().type === 'OP' && ['*', '/', 'DIV', 'MOD'].includes(peek().value)) {
+          const op = next().value;
+          const right = parseUnary();
+          if (op === '*') left = left * right;
+          else if (op === '/') left = right === 0 ? 0 : left / right;
+          else if (op === 'DIV') left = right === 0 ? 0 : Math.trunc(left / right);
+          else if (op === 'MOD') left = right === 0 ? 0 : left % right;
+        }
+        return left;
+      }
+
+      function parseUnary() {
+        if (peek() && peek().type === 'OP' && peek().value === '-') {
+          next();
+          return -Number(parsePrimary());
+        }
+        if (peek() && peek().type === 'OP' && peek().value === '+') {
+          next();
+          return +Number(parsePrimary());
+        }
+        return parsePrimary();
+      }
+
+      function parsePrimary() {
+        const tok = peek();
+        if (!tok) throw new Error('Ανολοκλήρωτη έκφραση.');
+        if (tok.type === 'NUM' || tok.type === 'STR' || tok.type === 'BOOL') {
+          next();
+          return tok.value;
+        }
+        if (tok.type === 'IDENT') {
+          next();
+          if (peek() && peek().type === 'BRACKET' && peek().value === '[') {
+            next();
+            const idxVal = Math.trunc(Number(parseOr()));
+            if (!peek() || peek().type !== 'BRACKET' || peek().value !== ']') {
+              throw new Error('Λείπει δεξιά αγκύλη «]».');
+            }
+            next();
+            const arr = getMapValue(arrays, tok.value);
+            if (!arr) throw new Error(`Άγνωστος πίνακας «${tok.value}».`);
+            if (idxVal < 1) throw new Error(`Μη έγκυρος δείκτης πίνακα: ${tok.value}[${idxVal}].`);
+            return arr[idxVal - 1] !== undefined ? arr[idxVal - 1] : '';
+          }
+          const val = getMapValue(env, tok.value);
+          if (val === undefined) throw new Error(`Άγνωστη μεταβλητή «${tok.value}».`);
+          return val;
+        }
+        if (tok.type === 'PAREN' && tok.value === '(') {
+          next();
+          const val = parseOr();
+          if (!peek() || peek().type !== 'PAREN' || peek().value !== ')') {
+            throw new Error('Λείπει δεξιά παρένθεση «)».');
+          }
+          next();
+          return val;
+        }
+        throw new Error(`Μη έγκυρο στοιχείο «${tok.value}».`);
+      }
+
+      const res = parseOr();
+      if (pos < tokens.length) throw new Error(`Περιττό στοιχείο «${tokens[pos].value}».`);
+      return res;
+    }
+
+    function splitArgs(str) {
+      const out = [];
+      let cur = '';
+      let q = null;
+      let depth = 0;
+      for (let i = 0; i < str.length; i++) {
+        const c = str[i];
+        if (q) {
+          cur += c;
+          if (c === q) q = null;
+        } else if (c === "'" || c === '"') {
+          q = c;
+          cur += c;
+        } else if (c === '(' || c === '[') {
+          depth++;
+          cur += c;
+        } else if (c === ')' || c === ']') {
+          depth--;
+          cur += c;
+        } else if (c === ',' && depth === 0) {
+          out.push(cur.trim());
+          cur = '';
+        } else {
+          cur += c;
+        }
+      }
+      if (cur.trim()) out.push(cur.trim());
+      return out;
+    }
+
+    function splitPipeStmts(line) {
+      const out = [];
+      let cur = '';
+      let q = null;
+      for (let i = 0; i < line.length; i++) {
+        const c = line[i];
+        if (q) {
+          cur += c;
+          if (c === q) q = null;
+        } else if (c === "'" || c === '"') {
+          q = c;
+          cur += c;
+        } else if (c === '|') {
+          if (cur.trim()) out.push(cur.trim());
+          cur = '';
+        } else {
+          cur += c;
+        }
+      }
+      if (cur.trim()) out.push(cur.trim());
+      return out;
+    }
+
+    function parseTarget(lhs, lineIdx) {
+      const m = lhs.match(/^([A-Za-zΑ-Ωα-ωΆ-Ώά-ώ_][A-Za-zΑ-Ωα-ωΆ-Ώά-ώ0-9_]*)\s*\[\s*(.+)\s*\]$/);
+      if (m) return { isArray: true, name: m[1].trim(), indexExpr: m[2].trim() };
+      const id = lhs.match(/^([A-Za-zΑ-Ωα-ωΆ-Ώά-ώ_][A-Za-zΑ-Ωα-ωΆ-Ώά-ώ0-9_]*)$/);
+      if (id) return { isArray: false, name: id[1].trim() };
+      throw new Error(`Γραμμή ${lineIdx + 1}: Μη έγκυρη μεταβλητή «${lhs}».`);
+    }
+
+    function parseSimpleStmt(rawStmt, lineIdx) {
+      const clean = rawStmt.trim();
+      if (/^ΔΙΑΒΑΣΕ(?=$|\s)/i.test(clean)) {
+        const rest = clean.replace(/^ΔΙΑΒΑΣΕ(?=$|\s)/i, '').trim();
+        if (!rest) throw new Error(`Γραμμή ${lineIdx + 1}: Λείπει μεταβλητή στο ΔΙΑΒΑΣΕ.`);
+        return { kind: 'read', target: parseTarget(rest, lineIdx), lineIdx, raw: clean };
+      }
+      if (/^ΓΡΑΨΕ(?=$|\s)/i.test(clean)) {
+        const rest = clean.replace(/^ΓΡΑΨΕ(?=$|\s)/i, '').trim();
+        const args = rest ? splitArgs(rest) : ["''"];
+        return { kind: 'write', args, lineIdx, raw: clean };
+      }
+      const m = clean.match(/^(.+?)\s*<-\s*(.+)$/);
+      if (m) {
+        return { kind: 'assign', target: parseTarget(m[1].trim(), lineIdx), expr: m[2].trim(), lineIdx, raw: clean };
+      }
+      throw new Error(`Γραμμή ${lineIdx + 1}: Μη έγκυρη εντολή «${clean}».`);
+    }
+
+    function parseProgram(sourceText) {
+      const rawLines = sourceText.split(/\r?\n/);
+      let section = 'header'; // 'header' | 'const' | 'vars' | 'body'
+      let endLineIdx = -1;
+      const constants = {};
+      const declaredVars = {};
+      const declaredArrays = {};
+      const rootStmts = [];
+      const stack = [{ kind: 'root', stmts: rootStmts }];
+
+      const currentList = () => {
+        const top = stack[stack.length - 1];
+        if (top.kind === 'if') return top.branches[top.branches.length - 1].stmts;
+        return top.stmts;
+      };
+
+      for (let i = 0; i < rawLines.length; i++) {
+        const clean = stripCommentsOutsideQuotes(rawLines[i]).trim();
+        if (!clean) continue;
+        const up = clean.toUpperCase();
+
+        if (up.startsWith('ΠΡΟΓΡΑΜΜΑ')) continue;
+        if (up === 'ΣΤΑΘΕΡΕΣ') { section = 'const'; continue; }
+        if (up === 'ΜΕΤΑΒΛΗΤΕΣ') { section = 'vars'; continue; }
+        if (up === 'ΑΡΧΗ') { section = 'body'; continue; }
+        if (up === 'ΤΕΛΟΣ_ΠΡΟΓΡΑΜΜΑΤΟΣ') {
+          endLineIdx = i;
+          break;
+        }
+
+        if (section === 'const') {
+          const m = clean.match(/^([A-Za-zΑ-Ωα-ωΆ-Ώά-ώ_][A-Za-zΑ-Ωα-ωΆ-Ώά-ώ0-9_]*)\s*=\s*(.+)$/);
+          if (m) {
+            constants[m[1].trim()] = Number(m[2].trim());
+          }
+          continue;
+        }
+
+        if (section === 'vars') {
+          const colonIdx = clean.indexOf(':');
+          if (colonIdx !== -1) {
+            const typePart = clean.slice(0, colonIdx).trim().toUpperCase();
+            const items = splitArgs(clean.slice(colonIdx + 1));
+            const defaultVal = typePart.startsWith('ΛΟΓΙΚ') ? false : (typePart.startsWith('ΧΑΡΑΚΤ') ? '' : 0);
+            items.forEach(item => {
+              const arrMatch = item.match(/^([A-Za-zΑ-Ωα-ωΆ-Ώά-ώ_][A-Za-zΑ-Ωα-ωΆ-Ώά-ώ0-9_]*)\s*\[(.+)\]$/);
+              if (arrMatch) {
+                declaredArrays[arrMatch[1].trim()] = defaultVal;
+              } else if (item) {
+                declaredVars[item.trim()] = defaultVal;
+              }
+            });
+          }
+          continue;
+        }
+
+        if (section !== 'body') continue;
+
+        if (/^ΓΙΑ(?=$|\s)/i.test(clean)) {
+          const m = clean.match(/^ΓΙΑ\s+([A-Za-zΑ-Ωα-ωΆ-Ώά-ώ_][A-Za-zΑ-Ωα-ωΆ-Ώά-ώ0-9_]*)\s+ΑΠΟ\s+(.+?)\s+ΜΕΧΡΙ\s+(.+?)(?:\s+ΜΕ\s+ΒΗΜΑ\s+(.+))?$/i);
+          if (!m) throw new Error(`Γραμμή ${i + 1}: Σωστή σύνταξη: ΓΙΑ <μεταβλητή> ΑΠΟ <αρχή> ΜΕΧΡΙ <τέλος>`);
+          const node = {
+            kind: 'for',
+            varName: m[1].trim(),
+            fromExpr: m[2].trim(),
+            toExpr: m[3].trim(),
+            stepExpr: m[4] ? m[4].trim() : '1',
+            lineIdx: i,
+            endLineIdx: -1,
+            stmts: []
+          };
+          currentList().push(node);
+          stack.push(node);
+          continue;
+        }
+
+        if (/^ΟΣΟ(?=$|\s)/i.test(clean)) {
+          const m = clean.match(/^ΟΣΟ\s+(.+?)\s+ΕΠΑΝΑΛΑΒΕ$/i);
+          if (!m) throw new Error(`Γραμμή ${i + 1}: Σωστή σύνταξη: ΟΣΟ <συνθήκη> ΕΠΑΝΑΛΑΒΕ`);
+          const node = {
+            kind: 'while',
+            cond: m[1].trim(),
+            lineIdx: i,
+            endLineIdx: -1,
+            stmts: []
+          };
+          currentList().push(node);
+          stack.push(node);
+          continue;
+        }
+
+        if (/^ΤΕΛΟΣ_ΕΠΑΝΑΛΗΨΗΣ$/i.test(clean)) {
+          const top = stack[stack.length - 1];
+          if (top.kind !== 'for' && top.kind !== 'while') {
+            throw new Error(`Γραμμή ${i + 1}: ΤΕΛΟΣ_ΕΠΑΝΑΛΗΨΗΣ χωρίς ΓΙΑ ή ΟΣΟ.`);
+          }
+          top.endLineIdx = i;
+          stack.pop();
+          continue;
+        }
+
+        if (/^ΑΝ(?=$|\s)/i.test(clean)) {
+          const m = clean.match(/^ΑΝ\s+(.+?)\s+ΤΟΤΕ$/i);
+          if (!m) throw new Error(`Γραμμή ${i + 1}: Σωστή σύνταξη: ΑΝ <συνθήκη> ΤΟΤΕ`);
+          const node = {
+            kind: 'if',
+            endLineIdx: -1,
+            branches: [{ type: 'IF', cond: m[1].trim(), lineIdx: i, stmts: [] }]
+          };
+          currentList().push(node);
+          stack.push(node);
+          continue;
+        }
+
+        if (/^ΑΛΛΙΩΣ_ΑΝ(?=$|\s)/i.test(clean)) {
+          const top = stack[stack.length - 1];
+          if (top.kind !== 'if') throw new Error(`Γραμμή ${i + 1}: ΑΛΛΙΩΣ_ΑΝ εκτός δομής ΑΝ.`);
+          const m = clean.match(/^ΑΛΛΙΩΣ_ΑΝ\s+(.+?)\s+ΤΟΤΕ$/i);
+          if (!m) throw new Error(`Γραμμή ${i + 1}: Σωστή σύνταξη: ΑΛΛΙΩΣ_ΑΝ <συνθήκη> ΤΟΤΕ`);
+          top.branches.push({ type: 'ELSE_IF', cond: m[1].trim(), lineIdx: i, stmts: [] });
+          continue;
+        }
+
+        if (/^ΑΛΛΙΩΣ$/i.test(clean)) {
+          const top = stack[stack.length - 1];
+          if (top.kind !== 'if') throw new Error(`Γραμμή ${i + 1}: ΑΛΛΙΩΣ εκτός δομής ΑΝ.`);
+          top.branches.push({ type: 'ELSE', cond: null, lineIdx: i, stmts: [] });
+          continue;
+        }
+
+        if (/^ΤΕΛΟΣ_ΑΝ$/i.test(clean)) {
+          const top = stack[stack.length - 1];
+          if (top.kind !== 'if') throw new Error(`Γραμμή ${i + 1}: ΤΕΛΟΣ_ΑΝ χωρίς ΑΝ.`);
+          top.endLineIdx = i;
+          stack.pop();
+          continue;
+        }
+
+        const subParts = splitPipeStmts(clean);
+        subParts.forEach(part => {
+          currentList().push(parseSimpleStmt(part, i));
+        });
+      }
+
+      if (section !== 'body') throw new Error('Λείπει η λέξη-κλειδί ΑΡΧΗ.');
+      if (stack.length > 1) {
+        const unclosed = stack[stack.length - 1];
+        throw new Error(unclosed.kind === 'if' ? 'Λείπει το ΤΕΛΟΣ_ΑΝ.' : 'Λείπει το ΤΕΛΟΣ_ΕΠΑΝΑΛΗΨΗΣ.');
+      }
+
+      return { constants, declaredVars, declaredArrays, stmts: rootStmts, endLineIdx };
+    }
+
+    /* ==========================================================================
+       3. DYNAMIC EXECUTION TRACE BUILDER
+       ========================================================================== */
+    function buildSteps() {
+      if (!parsedProgram) return [];
+
+      const trace = [];
+      const env = { ...parsedProgram.declaredVars, ...parsedProgram.constants };
+      // Ensure N matches current athletes length unless user explicitly altered N inside code to something smaller/equal
+      if (getMapValue(env, 'Ν') === undefined && getMapValue(env, 'N') === undefined) {
+        env['Ν'] = athletes.length;
+      }
+
+      const arrays = {
+        ΑΘΛΗΤΕΣ: [],
+        ΧΩΡΕΣ: [],
+        ΠΛΗΘΟΣ: []
+      };
+      Object.keys(parsedProgram.declaredArrays).forEach(arrName => {
+        if (!getMapValue(arrays, arrName)) {
+          arrays[arrName] = [];
+        }
+      });
+
+      const outputs = [];
+      let athletesLoaded = false;
+      let readCursor = 0;
+      let opsCount = 0;
+      const MAX_OPS = 3000;
+
+      const getI = () => {
+        const v = getMapValue(env, 'i');
+        return typeof v === 'number' && v >= 1 ? v : null;
+      };
+      const getJ = () => {
+        const v = getMapValue(env, 'j');
+        return typeof v === 'number' && v >= 1 ? v : null;
+      };
+      const getK = () => {
+        const v = getMapValue(env, 'κ');
+        return typeof v === 'number' && v >= 0 ? v : 0;
+      };
+      const getFound = () => {
+        const v = getMapValue(env, 'βρεθηκε');
+        return typeof v === 'boolean' ? v : null;
+      };
+
+      function execSimple(stmt, activeLines) {
+        if (stmt.kind === 'read') {
+          const val = athletes[readCursor % athletes.length] || 'Ελλάδα';
+          readCursor++;
+          if (stmt.target.isArray) {
+            const idx = Math.trunc(Number(evalExpr(stmt.target.indexExpr, env, arrays)));
+            const arr = getMapValue(arrays, stmt.target.name) || [];
+            arr[idx - 1] = val;
+            setMapValue(arrays, stmt.target.name, arr);
+          } else {
+            setMapValue(env, stmt.target.name, val);
+          }
+          if (activeLines && stmt.lineIdx !== undefined) {
+            activeLines.push({ idx: stmt.lineIdx, cls: 'is-exec', badge: 'ΕΙΣΟΔΟΣ' });
+          }
+        } else if (stmt.kind === 'assign') {
+          const val = evalExpr(stmt.expr, env, arrays);
+          if (stmt.target.isArray) {
+            const idx = Math.trunc(Number(evalExpr(stmt.target.indexExpr, env, arrays)));
+            const arr = getMapValue(arrays, stmt.target.name) || [];
+            arr[idx - 1] = val;
+            setMapValue(arrays, stmt.target.name, arr);
+          } else {
+            setMapValue(env, stmt.target.name, val);
+          }
+          if (activeLines && stmt.lineIdx !== undefined) {
+            const disp = typeof val === 'boolean' ? (val ? 'ΑΛΗΘΗΣ' : 'ΨΕΥΔΗΣ') : val;
+            activeLines.push({ idx: stmt.lineIdx, cls: 'is-exec', badge: `${stmt.target.name}=${disp}` });
+          }
+        } else if (stmt.kind === 'write') {
+          const lineOut = stmt.args.map(a => {
+            const v = evalExpr(a, env, arrays);
+            return typeof v === 'boolean' ? (v ? 'ΑΛΗΘΗΣ' : 'ΨΕΥΔΗΣ') : String(v);
+          }).join('');
+          outputs.push(lineOut);
+          if (activeLines && stmt.lineIdx !== undefined) {
+            activeLines.push({ idx: stmt.lineIdx, cls: 'is-post', badge: 'ΕΞΟΔΟΣ' });
+          }
+        }
+      }
+
+      function execBlock(stmts, context) {
+        for (let sIdx = 0; sIdx < stmts.length; sIdx++) {
+          opsCount++;
+          if (opsCount > MAX_OPS) {
+            throw new Error(`Ξεπεράστηκε το όριο των ${MAX_OPS} βημάτων (πιθανός άπειρος βρόχος).`);
+          }
+
+          const node = stmts[sIdx];
+
+          if (node.kind === 'read' || node.kind === 'assign' || node.kind === 'write') {
+            const lines = [];
+            execSimple(node, lines);
+
+            if (node.kind === 'write') {
+              const curJ = getJ();
+              const curK = getK();
+              trace.push({
+                phase: 'output',
+                i: null,
+                j: curJ,
+                k: curK,
+                found: getFound(),
+                athletesLoaded,
+                countries: [...arrays.ΧΩΡΕΣ],
+                counts: [...arrays.ΠΛΗΘΟΣ],
+                outputs: [...outputs],
+                doneUpToI: athletes.length,
+                highlightJ: curJ,
+                bridge: {
+                  state: 'match',
+                  left: curJ ? `ΧΩΡΕΣ[${curJ}] = ${arrays.ΧΩΡΕΣ[curJ - 1] || ''}` : 'ΕΞΟΔΟΣ',
+                  op: '→',
+                  right: curJ ? `ΠΛΗΘΟΣ[${curJ}] = ${arrays.ΠΛΗΘΟΣ[curJ - 1] || 0}` : '',
+                  foot: 'ΓΡΑΨΕ'
+                },
+                lines,
+                narCls: 'st-true',
+                narTitle: '3Η ΕΠΑΝΑΛΗΨΗ: ΕΜΦΑΝΙΣΗ ΑΠΟΤΕΛΕΣΜΑΤΩΝ',
+                narDesc: `Εκτυπώθηκε: «${outputs[outputs.length - 1]}»`
+              });
+            } else if (context.level === 'root') {
+              const curK = getK();
+              const isFirstSeed = node.kind === 'assign' && (node.target.name === 'ΧΩΡΕΣ' || node.target.name === 'κ');
+              trace.push({
+                phase: 'init_var',
+                i: null,
+                j: null,
+                k: curK,
+                found: getFound(),
+                athletesLoaded,
+                countries: [...arrays.ΧΩΡΕΣ],
+                counts: [...arrays.ΠΛΗΘΟΣ],
+                outputs: [...outputs],
+                doneUpToI: curK >= 1 ? 1 : 0,
+                highlightNewK: isFirstSeed && curK >= 1 ? 1 : null,
+                bridge: {
+                  state: isFirstSeed ? 'new' : '',
+                  left: curK >= 1 ? `ΧΩΡΕΣ[1] = ${arrays.ΧΩΡΕΣ[0] || ''}` : 'Αρχικοποίηση',
+                  op: '←',
+                  right: curK >= 1 ? `ΠΛΗΘΟΣ[1] = ${arrays.ΠΛΗΘΟΣ[0] || 0}` : `κ = ${curK}`,
+                  foot: `κ = ${curK}`
+                },
+                lines,
+                narCls: isFirstSeed ? 'st-purple' : '',
+                narTitle: isFirstSeed ? 'ΚΑΤΑΧΩΡΙΣΗ 1ΗΣ ΧΩΡΑΣ' : 'ΑΡΧΙΚΟΠΟΙΗΣΗ ΜΕΤΑΒΛΗΤΩΝ',
+                narDesc: isFirstSeed
+                  ? `Καταχωρίστηκε η 1η χώρα (${arrays.ΧΩΡΕΣ[0] || ''}) στη θέση 1 με πλήθος ${arrays.ΠΛΗΘΟΣ[0] || 1} και κ = ${curK}.`
+                  : `Εκτελέστηκε η εντολή: ${node.raw}`
+              });
+            }
+            continue;
+          }
+
+          if (node.kind === 'for') {
+            const fromVal = Math.trunc(Number(evalExpr(node.fromExpr, env, arrays)));
+            const toVal = Math.trunc(Number(evalExpr(node.toExpr, env, arrays)));
+            const stepVal = Math.trunc(Number(evalExpr(node.stepExpr, env, arrays))) || 1;
+
+            // Detect initial input-loading loop: ΓΙΑ i ΑΠΟ 1 ΜΕΧΡΙ Ν { ΔΙΑΒΑΣΕ ΑΘΛΗΤΕΣ[i]; ... }
+            const hasReadAthletes = node.stmts.some(
+              s => s.kind === 'read' && s.target.isArray && s.target.name.toUpperCase() === 'ΑΘΛΗΤΕΣ'
+            );
+
+            if (context.level === 'root' && hasReadAthletes) {
+              for (let idx = fromVal; stepVal > 0 ? idx <= toVal : idx >= toVal; idx += stepVal) {
+                setMapValue(env, node.varName, idx);
+                node.stmts.forEach(s => execSimple(s, null));
+              }
+              athletesLoaded = true;
+              const loadLines = [{ idx: node.lineIdx, cls: 'is-exec', badge: `1..${toVal}` }];
+              node.stmts.forEach(s => {
+                if (s.lineIdx !== undefined) {
+                  loadLines.push({
+                    idx: s.lineIdx,
+                    cls: 'is-exec',
+                    badge: s.kind === 'read' ? 'ΕΙΣΟΔΟΣ' : 'ΜΗΔΕΝΙΣΜΟΣ'
+                  });
+                }
+              });
+              if (node.endLineIdx !== -1) {
+                loadLines.push({ idx: node.endLineIdx, cls: 'is-exec', badge: 'ΟΛΟΚΛΗΡΩΘΗΚΕ' });
+              }
+              trace.push({
+                phase: 'load',
+                i: null,
+                j: null,
+                k: getK(),
+                found: getFound(),
+                athletesLoaded: true,
+                countries: [...arrays.ΧΩΡΕΣ],
+                counts: [...arrays.ΠΛΗΘΟΣ],
+                outputs: [...outputs],
+                doneUpToI: 0,
+                bridge: {
+                  state: '',
+                  left: `ΑΘΛΗΤΕΣ[1..${toVal}]`,
+                  op: '✓',
+                  right: `ΠΛΗΘΟΣ[1..${toVal}] <- 0`,
+                  foot: `κ = ${getK()}`
+                },
+                lines: loadLines,
+                narCls: '',
+                narTitle: '1Η ΕΠΑΝΑΛΗΨΗ: ΑΝΑΓΝΩΣΗ & ΜΗΔΕΝΙΣΜΟΣ',
+                narDesc: `Διαβάστηκαν οι χώρες των ${toVal} αθλητών στον πίνακα ΑΘΛΗΤΕΣ[1..${toVal}] και αρχικοποιήθηκε ο πίνακας ΠΛΗΘΟΣ[1..${toVal}] σε 0.`
+              });
+              continue;
+            }
+
+            // General FOR loop execution
+            for (let idx = fromVal; stepVal > 0 ? idx <= toVal : idx >= toVal; idx += stepVal) {
+              opsCount++;
+              if (opsCount > MAX_OPS) {
+                throw new Error(`Ξεπεράστηκε το όριο των ${MAX_OPS} βημάτων.`);
+              }
+              setMapValue(env, node.varName, idx);
+
+              if (context.level === 'root' && node.varName === 'i') {
+                const athCountry = arrays.ΑΘΛΗΤΕΣ[idx - 1] || '';
+                const curK = getK();
+                trace.push({
+                  phase: 'start_i',
+                  i: idx,
+                  j: curK >= 1 ? 1 : null,
+                  k: curK,
+                  found: false,
+                  athletesLoaded,
+                  countries: [...arrays.ΧΩΡΕΣ],
+                  counts: [...arrays.ΠΛΗΘΟΣ],
+                  outputs: [...outputs],
+                  doneUpToI: idx - 1,
+                  bridge: {
+                    state: '',
+                    left: `ΑΘΛΗΤΕΣ[${idx}] = ${athCountry}`,
+                    op: '?',
+                    right: curK >= 1 ? `Έλεγχος 1..${curK}` : 'Πίνακας ΧΩΡΕΣ κενός',
+                    foot: `κ = ${curK}`
+                  },
+                  lines: [{ idx: node.lineIdx, cls: 'is-exec', badge: `i = ${idx}` }],
+                  narCls: '',
+                  narTitle: `ΑΘΛΗΤΗΣ i = ${idx} (${athCountry})`,
+                  narDesc: curK >= 1
+                    ? `Εξετάζουμε τον αθλητή #${idx} από «${athCountry}» έναντι των ${curK} καταχωρημένων χωρών.`
+                    : `Ο πίνακας ΧΩΡΕΣ είναι ακόμη άδειος (κ = 0), άρα η «${athCountry}» θα προστεθεί στην 1η θέση.`
+                });
+              }
+
+              execBlock(node.stmts, { level: 'nested', parentLoop: node });
+            }
+
+            if (context.level === 'root' && node.varName === 'i' && node.endLineIdx !== -1) {
+              trace.push({
+                phase: 'end_i_loop',
+                i: null,
+                j: null,
+                k: getK(),
+                found: getFound(),
+                athletesLoaded,
+                countries: [...arrays.ΧΩΡΕΣ],
+                counts: [...arrays.ΠΛΗΘΟΣ],
+                outputs: [...outputs],
+                doneUpToI: toVal,
+                bridge: {
+                  state: 'match',
+                  left: `Όλοι οι ${toVal} αθλητές`,
+                  op: '✓',
+                  right: `${getK()} μοναδικές χώρες`,
+                  foot: `κ = ${getK()}`
+                },
+                lines: [{ idx: node.endLineIdx, cls: 'is-exec', badge: 'ΤΕΛΟΣ 2ΗΣ' }],
+                narCls: 'st-true',
+                narTitle: 'ΟΛΟΚΛΗΡΩΣΗ ΚΑΤΑΜΕΤΡΗΣΗΣ',
+                narDesc: `Εξετάστηκαν όλοι οι ${toVal} αθλητές. Βρέθηκαν ${getK()} μοναδικές χώρες.`
+              });
+            }
+            continue;
+          }
+
+          if (node.kind === 'while') {
+            while (Boolean(evalExpr(node.cond, env, arrays))) {
+              opsCount++;
+              if (opsCount > MAX_OPS) {
+                throw new Error(`Πιθανός άπειρος βρόχος στο ΟΣΟ (${node.cond}).`);
+              }
+              execBlock(node.stmts, { level: 'nested', parentLoop: node });
+            }
+            continue;
+          }
+
+          if (node.kind === 'if') {
+            const curI = getI();
+            const curJ = getJ();
+            const curK = getK();
+            const athCountry = curI ? (arrays.ΑΘΛΗΤΕΣ[curI - 1] || '') : '';
+            const firstBr = node.branches[0];
+
+            // Is this the inner comparison IF (ΑΘΛΗΤΕΣ[i] = ΧΩΡΕΣ[j])?
+            const isCountryCompareIf = curI && curJ && /ΧΩΡΕΣ/i.test(firstBr.cond);
+
+            if (isCountryCompareIf) {
+              const targetCountry = arrays.ΧΩΡΕΣ[curJ - 1] || '';
+              const condOk = Boolean(evalExpr(firstBr.cond, env, arrays));
+
+              if (condOk) {
+                const lines = [
+                  ...(context.parentLoop ? [{ idx: context.parentLoop.lineIdx, cls: 'is-true', badge: `j = ${curJ}` }] : []),
+                  { idx: firstBr.lineIdx, cls: 'is-true', badge: 'ΑΛΗΘΗΣ' }
+                ];
+                firstBr.stmts.forEach(s => execSimple(s, lines));
+                if (node.endLineIdx !== -1) lines.push({ idx: node.endLineIdx, cls: 'is-exec', badge: null });
+
+                const alreadyFoundBefore = context.parentLoop && context.parentLoop.kind === 'for' && getFound() === true;
+                trace.push({
+                  phase: 'match',
+                  i: curI,
+                  j: curJ,
+                  k: getK(),
+                  found: getFound(),
+                  athletesLoaded,
+                  countries: [...arrays.ΧΩΡΕΣ],
+                  counts: [...arrays.ΠΛΗΘΟΣ],
+                  outputs: [...outputs],
+                  doneUpToI: curI - 1,
+                  highlightJ: curJ,
+                  bridge: {
+                    state: 'match',
+                    left: `ΑΘΛΗΤΕΣ[${curI}] = ${athCountry}`,
+                    op: '=',
+                    right: `ΧΩΡΕΣ[${curJ}] = ${targetCountry}`,
+                    foot: `ΠΛΗΘΟΣ[${curJ}] = ${arrays.ΠΛΗΘΟΣ[curJ - 1]}`
+                  },
+                  lines,
+                  narCls: 'st-true',
+                  narTitle: `ΤΑΥΤΙΣΗ ΣΤΗ ΘΕΣΗ j = ${curJ}!`,
+                  narDesc: context.parentLoop && context.parentLoop.kind === 'for' && curJ < curK
+                    ? `Η χώρα «${athCountry}» βρέθηκε στη θέση ${curJ}! Αυξάνεται το ΠΛΗΘΟΣ[${curJ}] σε ${arrays.ΠΛΗΘΟΣ[curJ - 1]} (η ΓΙΑ θα συνεχίσει έως κ = ${curK}).`
+                    : `Η χώρα «${athCountry}» βρέθηκε στη θέση ${curJ}! Αυξάνεται το ΠΛΗΘΟΣ[${curJ}] σε ${arrays.ΠΛΗΘΟΣ[curJ - 1]}.`
+                });
+              } else {
+                const lines = [
+                  ...(context.parentLoop ? [{ idx: context.parentLoop.lineIdx, cls: 'is-checking', badge: `j = ${curJ}` }] : []),
+                  { idx: firstBr.lineIdx, cls: 'is-false', badge: 'ΨΕΥΔΗΣ' }
+                ];
+                const elseBr = node.branches.find(b => b.type === 'ELSE');
+                if (elseBr) {
+                  lines.push({ idx: elseBr.lineIdx, cls: 'is-exec', badge: 'ΑΛΛΙΩΣ' });
+                  elseBr.stmts.forEach(s => execSimple(s, lines));
+                }
+                if (node.endLineIdx !== -1) lines.push({ idx: node.endLineIdx, cls: 'is-exec', badge: null });
+
+                const redundantNote = (context.parentLoop && context.parentLoop.kind === 'for' && getFound())
+                  ? ' (Περιττός έλεγχος της ΓΙΑ — η χώρα έχει ήδη βρεθεί!)'
+                  : '';
+
+                trace.push({
+                  phase: 'compare_miss',
+                  i: curI,
+                  j: curJ,
+                  k: getK(),
+                  found: getFound(),
+                  athletesLoaded,
+                  countries: [...arrays.ΧΩΡΕΣ],
+                  counts: [...arrays.ΠΛΗΘΟΣ],
+                  outputs: [...outputs],
+                  doneUpToI: curI - 1,
+                  highlightJ: curJ,
+                  bridge: {
+                    state: 'checking',
+                    left: `ΑΘΛΗΤΕΣ[${curI}] = ${athCountry}`,
+                    op: '≠',
+                    right: `ΧΩΡΕΣ[${curJ}] = ${targetCountry}`,
+                    foot: `j = ${curJ} / ${curK}`
+                  },
+                  lines,
+                  narCls: 'st-warn',
+                  narTitle: `ΣΥΓΚΡΙΣΗ j = ${curJ}: ΔΙΑΦΟΡΕΤΙΚΗ ΧΩΡΑ`,
+                  narDesc: `«${athCountry}» ≠ «${targetCountry}». Προχωράμε στον επόμενο έλεγχο.${redundantNote}`
+                });
+              }
+              continue;
+            }
+
+            // General IF / ELSE_IF / ELSE evaluation (e.g., ΑΝ ΟΧΙ βρεθηκε ΤΟΤΕ)
+            let matchedBr = null;
+            const lines = [];
+            for (let bIdx = 0; bIdx < node.branches.length; bIdx++) {
+              const br = node.branches[bIdx];
+              const ok = br.type === 'ELSE' ? true : Boolean(evalExpr(br.cond, env, arrays));
+              if (ok) {
+                matchedBr = br;
+                lines.push({ idx: br.lineIdx, cls: 'is-true', badge: br.type === 'ELSE' ? 'ΕΚΤΕΛΕΣΗ' : 'ΑΛΗΘΗΣ' });
+                br.stmts.forEach(s => execSimple(s, lines));
+                break;
+              } else {
+                lines.push({ idx: br.lineIdx, cls: 'is-false', badge: 'ΨΕΥΔΗΣ' });
+              }
+            }
+            if (node.endLineIdx !== -1) lines.push({ idx: node.endLineIdx, cls: 'is-exec', badge: null });
+
+            if (curI && /βρεθηκε/i.test(firstBr.cond)) {
+              const newK = getK();
+              if (matchedBr) {
+                trace.push({
+                  phase: 'new_country',
+                  i: curI,
+                  j: null,
+                  k: newK,
+                  found: getFound(),
+                  athletesLoaded,
+                  countries: [...arrays.ΧΩΡΕΣ],
+                  counts: [...arrays.ΠΛΗΘΟΣ],
+                  outputs: [...outputs],
+                  doneUpToI: curI,
+                  highlightNewK: newK,
+                  bridge: {
+                    state: 'new',
+                    left: `Νέα χώρα: ${athCountry}`,
+                    op: '→',
+                    right: `ΧΩΡΕΣ[${newK}] (Πλήθος: 1)`,
+                    foot: `κ = ${newK}`
+                  },
+                  lines,
+                  narCls: 'st-purple',
+                  narTitle: `ΝΕΑ ΧΩΡΑ ΣΤΗ ΘΕΣΗ κ = ${newK}!`,
+                  narDesc: `Η «${athCountry}» δεν υπήρχε στον πίνακα ΧΩΡΕΣ. Αυξάνεται το κ σε ${newK} και καταχωρείται με πλήθος 1.`
+                });
+              } else {
+                trace.push({
+                  phase: 'skip_new',
+                  i: curI,
+                  j: null,
+                  k: newK,
+                  found: getFound(),
+                  athletesLoaded,
+                  countries: [...arrays.ΧΩΡΕΣ],
+                  counts: [...arrays.ΠΛΗΘΟΣ],
+                  outputs: [...outputs],
+                  doneUpToI: curI,
+                  bridge: {
+                    state: 'match',
+                    left: `ΑΘΛΗΤΕΣ[${curI}] = ${athCountry}`,
+                    op: '✓',
+                    right: 'Ήδη καταχωρημένη',
+                    foot: `κ = ${newK}`
+                  },
+                  lines,
+                  narCls: 'st-true',
+                  narTitle: 'ΠΑΡΑΚΑΜΨΗ ΝΕΑΣ ΕΙΣΑΓΩΓΗΣ',
+                  narDesc: `Επειδή βρεθηκε = ΑΛΗΘΗΣ, η συνθήκη ΟΧΙ βρεθηκε είναι ΨΕΥΔΗΣ και το κ παραμένει ${newK}.`
+                });
+              }
+            }
+          }
+        }
+      }
+
+      execBlock(parsedProgram.stmts, { level: 'root' });
+
+      const finalLines = [];
+      if (parsedProgram.endLineIdx !== -1) {
+        finalLines.push({ idx: parsedProgram.endLineIdx, cls: 'is-exec', badge: 'ΤΕΛΟΣ' });
+      }
+      trace.push({
+        phase: 'done',
+        i: null,
+        j: null,
+        k: getK(),
+        found: getFound(),
+        athletesLoaded: true,
+        countries: [...arrays.ΧΩΡΕΣ],
+        counts: [...arrays.ΠΛΗΘΟΣ],
+        outputs: [...outputs],
+        doneUpToI: athletes.length,
+        bridge: {
+          state: 'match',
+          left: `Σύνολο: ${athletes.length} αθλητές`,
+          op: '=',
+          right: `${getK()} χώρες`,
+          foot: 'ΟΛΟΚΛΗΡΩΘΗΚΕ'
+        },
+        lines: finalLines,
+        narCls: 'st-true',
+        narTitle: 'ΤΕΛΟΣ ΠΡΟΓΡΑΜΜΑΤΟΣ',
+        narDesc: `Ο αλγόριθμος ολοκληρώθηκε! Εμφανίστηκαν τα πλήθη για όλες τις ${getK()} χώρες.`
+      });
+
+      return trace;
+    }
+
+    /* ==========================================================================
+       4. UI RENDERING & SIMULATION CONTROLS
+       ========================================================================== */
+    function loadDefaultCode() {
+      const src = getDefaultGlossaSource(athletes.length, currentImpl);
+      document.getElementById('codeEditor').value = src;
+      currentSourceLines = src.split(/\r?\n/);
+      parsedProgram = parseProgram(src);
+      setCodeEditorStatus('Επεξεργαστείτε τον κώδικα σε ΓΛΩΣΣΑ (συνθήκες, δείκτες i/j/κ, εντολές) και πατήστε «✅ Εφαρμογή».', 'info');
+      renderCodePanel();
+    }
+
+    function renderCodePanel() {
+      const codeView = document.getElementById('codeView');
+      codeView.innerHTML = '';
+      currentSourceLines.forEach((txt, idx) => {
+        const row = document.createElement('div');
+        row.className = 'code-line';
+        row.id = `code-line-${idx}`;
+        row.innerHTML = `
+          <div class="code-line-left">
+            <span class="line-num">${idx + 1}</span>
+            <span>${highlightGlossa(txt)}</span>
+          </div>
+          <span class="eval-badge" id="badge-line-${idx}" style="display:none;"></span>
+        `;
+        codeView.appendChild(row);
+      });
+    }
+
+    function setCodeEditorStatus(msg, type) {
+      const el = document.getElementById('editorStatus');
+      el.textContent = msg;
+      el.className = 'editor-status';
+      if (type === 'error') el.classList.add('error');
+      if (type === 'success') el.classList.add('success');
+    }
+
+    function toggleCodeEditor(forceMode) {
+      const target = typeof forceMode === 'boolean' ? forceMode : !isCodeEditing;
+      if (target === isCodeEditing) return;
+      isCodeEditing = target;
+      const codeView = document.getElementById('codeView');
+      const editorView = document.getElementById('editorView');
+      const btn = document.getElementById('editCodeBtn');
+
+      if (isCodeEditing) {
+        stopAuto();
+        codeView.style.display = 'none';
+        editorView.classList.add('visible');
+        btn.classList.add('active-edit');
+        btn.textContent = '👀 Προβολή';
+        document.getElementById('codeEditor').focus();
+      } else {
+        codeView.style.display = 'flex';
+        editorView.classList.remove('visible');
+        btn.classList.remove('active-edit');
+        btn.textContent = '✏️ Επεξεργασία';
+      }
+    }
+
+    function applyEditedCode() {
+      const src = document.getElementById('codeEditor').value;
+      try {
+        const parsed = parseProgram(src);
+        parsedProgram = parsed;
+        currentSourceLines = src.split(/\r?\n/);
+        stopAuto();
+        renderCodePanel();
+        resetSim();
+        setCodeEditorStatus('✅ Οι αλλαγές εφαρμόστηκαν επιτυχώς στην οπτικοποίηση!', 'success');
+        if (isCodeEditing) toggleCodeEditor(false);
+        return true;
+      } catch (err) {
+        setCodeEditorStatus(`⚠️ ${err.message}`, 'error');
+        if (!isCodeEditing) toggleCodeEditor(true);
+        return false;
+      }
+    }
+
+    function toggleCountriesEditor() {
+      isCountriesEditorOpen = !isCountriesEditorOpen;
+      document.getElementById('countriesEditorBar').classList.toggle('visible', isCountriesEditorOpen);
+      document.getElementById('editCountriesBtn').classList.toggle('active-edit', isCountriesEditorOpen);
+      if (isCountriesEditorOpen) {
+        document.getElementById('countriesEditorInput').value = athletes.join(', ');
+        const msg = document.getElementById('countriesEditorMsg');
+        msg.textContent = 'Εισάγετε 4 έως 30 ονόματα ή κωδικούς χωρών χωρισμένους με κόμμα.';
+        msg.className = 'countries-editor-msg';
+        document.getElementById('countriesEditorInput').focus();
+      }
+    }
+
+    function applyCustomCountries() {
+      const raw = document.getElementById('countriesEditorInput').value;
+      const parts = raw.split(/[,;\n]+/).map(s => s.trim()).filter(Boolean);
+      const msg = document.getElementById('countriesEditorMsg');
+
+      if (parts.length < 4 || parts.length > 30) {
+        msg.textContent = '⚠️ Εισάγετε από 4 έως 30 χώρες ή κωδικούς χωρισμένους με κόμμα.';
+        msg.className = 'countries-editor-msg err';
+        return;
+      }
+
+      stopAuto();
+      athletes = parts;
+      syncArraySizeUI(athletes.length);
+      loadDefaultCode();
+      toggleCountriesEditor();
+      resetSim();
+    }
+
+    function loadIsoCodesPreset() {
+      const n = athletes.length;
+      const list = [];
+      for (let i = 0; i < n; i++) {
+        list.push(ARRAY_SIZE_POOLS.isoPool[i % ARRAY_SIZE_POOLS.isoPool.length]);
+      }
+      document.getElementById('countriesEditorInput').value = list.join(', ');
+      applyCustomCountries();
+    }
+
+    function renderColumns(st) {
+      const n = athletes.length;
+      const aCol = document.getElementById('athletesCol');
+      const cCol = document.getElementById('countriesCol');
+      const cntCol = document.getElementById('countsCol');
+      aCol.innerHTML = '';
+      cCol.innerHTML = '';
+      cntCol.innerHTML = '';
+
+      for (let idx = 1; idx <= n; idx++) {
+        // 1. Athletes Column
+        const athName = st.athletesLoaded ? athletes[idx - 1] : '—';
+        let aCls = !st.athletesLoaded ? ' is-empty' : '';
+        if (st.athletesLoaded) {
+          if (st.i === idx) aCls += ' is-active-i';
+          else if (idx <= st.doneUpToI) aCls += ' is-done-athlete';
+        }
+        const aPtr = st.i === idx ? '<span class="ptr-badge ptr-i">i</span>' : '';
+        const aFlag = st.athletesLoaded && FLAGS[athName] ? FLAGS[athName] + ' ' : '';
+
+        const aRow = document.createElement('div');
+        aRow.className = `arr-row-item${aCls}`;
+        aRow.id = `ath-row-${idx}`;
+        aRow.innerHTML = `
+          <div class="ptr-cell">${aPtr}</div>
+          <div class="idx-cell">${idx}</div>
+          <div class="val-cell">${aFlag}${escapeHtml(athName)}</div>
+        `;
+        aCol.appendChild(aRow);
+
+        // Shared state for Countries & Counts columns
+        const filled = idx <= st.k && st.countries[idx - 1] !== undefined;
+        const cName = filled ? st.countries[idx - 1] : '—';
+        const countInitialized = st.counts && st.counts[idx - 1] !== undefined;
+        const cCount = countInitialized ? st.counts[idx - 1] : '·';
+
+        let highlightCls = '';
+        if (st.highlightNewK === idx) highlightCls += ' is-new-k';
+        else if (st.highlightJ === idx && st.phase === 'match') highlightCls += ' is-match-j';
+        else if (st.highlightJ === idx && st.phase === 'compare_miss') highlightCls += ' is-checking-j';
+
+        const cCls = (!filled ? ' is-empty' : '') + highlightCls;
+        const cntCls = (!countInitialized ? ' is-empty' : '') + highlightCls;
+
+        const ptrs = [];
+        if (st.j === idx && (st.phase === 'compare_miss' || st.phase === 'match' || (st.phase === 'start_i' && st.k >= 1))) {
+          ptrs.push('<span class="ptr-badge ptr-j">j</span>');
+        }
+        if (st.k === idx && st.k > 0) {
+          ptrs.push('<span class="ptr-badge ptr-k">κ</span>');
+        }
+
+        // 2. Countries column
+        const cRow = document.createElement('div');
+        cRow.className = `arr-row-item${cCls}`;
+        const cFlag = filled ? (FLAGS[cName] ? FLAGS[cName] + ' ' : '') : '';
+        cRow.innerHTML = `
+          <div class="ptr-cell">${ptrs.join('')}</div>
+          <div class="idx-cell">${idx}</div>
+          <div class="val-cell">${cFlag}${escapeHtml(cName)}</div>
+        `;
+        cCol.appendChild(cRow);
+
+        // 3. Counts column
+        const cntRow = document.createElement('div');
+        cntRow.className = `arr-row-item counts-row${cntCls}`;
+        cntRow.innerHTML = `
+          <div class="ptr-cell">${ptrs.join('')}</div>
+          <div class="idx-cell">${idx}</div>
+          <div class="count-cell">${cCount}</div>
+        `;
+        cntCol.appendChild(cntRow);
+      }
+
+      if (st.i && st.phase !== 'output') {
+        const activeAthEl = document.getElementById(`ath-row-${st.i}`);
+        if (activeAthEl) activeAthEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    }
+
+    function renderStep(st) {
+      document.getElementById('stepCounter').textContent = `${stepIdx + 1} / ${steps.length}`;
+      document.getElementById('summaryBadge').textContent = `Αθλητές: ${athletes.length} • Χώρες (κ): ${st.k}`;
+      syncArraySizeUI(athletes.length);
+
+      document.getElementById('vI').textContent = st.i !== null && st.i !== undefined ? st.i : '-';
+      document.getElementById('vAth').textContent = (st.i && st.athletesLoaded) ? (athletes[st.i - 1] || '-') : '-';
+      document.getElementById('vJ').textContent = st.j !== null && st.j !== undefined ? st.j : '-';
+      document.getElementById('vK').textContent = st.k;
+      document.getElementById('vFound').textContent = st.found === null || st.found === undefined ? '-' : (st.found ? 'ΑΛΗΘΗΣ' : 'ΨΕΥΔΗΣ');
+
+      // Narration
+      const nar = document.getElementById('narrationBanner');
+      nar.className = `narration-banner ${st.narCls || ''}`;
+      document.getElementById('narrationTitle').textContent = st.narTitle;
+      document.getElementById('narrationDesc').textContent = st.narDesc;
+
+      // Bridge comparison bar
+      const bridge = document.getElementById('bridgeCard');
+      bridge.className = 'bridge-card';
+      if (st.bridge.state === 'checking') bridge.classList.add('st-checking');
+      else if (st.bridge.state === 'match') bridge.classList.add('st-match');
+      else if (st.bridge.state === 'new') bridge.classList.add('st-new');
+
+      document.getElementById('bridgeLeft').textContent = st.bridge.left;
+      document.getElementById('bridgeOp').textContent = st.bridge.op;
+      document.getElementById('bridgeRight').textContent = st.bridge.right;
+      document.getElementById('bridgeFoot').textContent = st.bridge.foot;
+
+      // Highlight code lines
+      document.querySelectorAll('.code-line').forEach(el => {
+        el.className = 'code-line';
+        const badge = el.querySelector('.eval-badge');
+        if (badge) badge.style.display = 'none';
+      });
+
+      (st.lines || []).forEach(ln => {
+        const row = document.getElementById(`code-line-${ln.idx}`);
+        const badge = document.getElementById(`badge-line-${ln.idx}`);
+        if (row) {
+          row.className = `code-line ${ln.cls}`;
+          if (badge) {
+            if (ln.badge) {
+              badge.style.display = 'inline-block';
+              badge.textContent = ln.badge;
+              badge.className = 'eval-badge';
+              if (ln.cls === 'is-checking') badge.classList.add('badge-checking');
+              else if (ln.cls === 'is-false') badge.classList.add('badge-false');
+              else if (ln.cls === 'is-true') badge.classList.add('badge-true');
+              else if (ln.cls === 'is-exec') badge.classList.add('badge-exec');
+              else if (ln.cls === 'is-post') badge.classList.add('badge-post');
+            } else {
+              badge.style.display = 'none';
+            }
+          }
+        }
+      });
+
+      // Render parallel array columns
+      renderColumns(st);
+
+      // Console output
+      const consoleBox = document.getElementById('consoleBox');
+      if (st.outputs && st.outputs.length > 0) {
+        consoleBox.innerHTML = st.outputs.map(o => `<div>&gt; ${escapeHtml(o)}</div>`).join('');
+        consoleBox.scrollTop = consoleBox.scrollHeight;
+      } else {
+        consoleBox.innerHTML = '<span class="output-placeholder">Οθόνη εξόδου (3η επανάληψη ΓΡΑΨΕ ΧΩΡΕΣ[j], ΠΛΗΘΟΣ[j])...</span>';
+      }
+    }
+
+    function stepNext() {
+      if (isCodeEditing && !applyEditedCode()) return;
+
+      if (steps.length === 0) {
+        try {
+          steps = buildSteps();
+        } catch (err) {
+          setCodeEditorStatus(`⚠️ ${err.message}`, 'error');
+          toggleCodeEditor(true);
+          return;
+        }
+        stepIdx = -1;
+      }
+
+      if (stepIdx < steps.length - 1) {
+        stepIdx++;
+        renderStep(steps[stepIdx]);
+      }
+
+      if (stepIdx >= steps.length - 1) {
+        stopAuto();
+        document.getElementById('stepBtn').disabled = true;
+        document.getElementById('nextAthBtn').disabled = true;
+      }
+    }
+
+    function jumpNextAthlete() {
+      if (isCodeEditing && !applyEditedCode()) return;
+
+      if (steps.length === 0) {
+        stepNext();
+        return;
+      }
+
+      const curI = steps[stepIdx] ? steps[stepIdx].i : null;
+      while (stepIdx < steps.length - 1) {
+        stepIdx++;
+        const st = steps[stepIdx];
+        if ((st.phase === 'start_i' && st.i !== curI) || st.phase === 'output' || st.phase === 'done') {
+          break;
+        }
+      }
+
+      renderStep(steps[stepIdx]);
+      if (stepIdx >= steps.length - 1) {
+        stopAuto();
+        document.getElementById('stepBtn').disabled = true;
+        document.getElementById('nextAthBtn').disabled = true;
+      }
+    }
+
+    function toggleAuto() {
+      if (autoInterval) {
+        stopAuto();
+        return;
+      }
+      if (isCodeEditing && !applyEditedCode()) return;
+
+      if (steps.length > 0 && stepIdx >= steps.length - 1) {
+        resetSim();
+      }
+
+      document.getElementById('autoBtn').textContent = '⏸ Παύση';
+      stepNext();
+      const delay = parseInt(document.getElementById('speedSelect').value, 10) || 450;
+      autoInterval = setInterval(() => {
+        if (stepIdx < steps.length - 1) stepNext();
+        else stopAuto();
+      }, delay);
+    }
+
+    function updateAutoSpeed() {
+      if (!autoInterval) return;
+      stopAuto();
+      toggleAuto();
+    }
+
+    function stopAuto() {
+      if (autoInterval) {
+        clearInterval(autoInterval);
+        autoInterval = null;
+      }
+      document.getElementById('autoBtn').textContent = '⏩ Αυτόματα';
+    }
+
+    function resetSim() {
+      stopAuto();
+      steps = [];
+      stepIdx = -1;
+
+      document.getElementById('stepBtn').disabled = false;
+      document.getElementById('nextAthBtn').disabled = false;
+      document.getElementById('stepCounter').textContent = '0 / 0';
+      document.getElementById('summaryBadge').textContent = `Αθλητές: ${athletes.length} • Χώρες (κ): 0`;
+
+      document.getElementById('vI').textContent = '-';
+      document.getElementById('vAth').textContent = '-';
+      document.getElementById('vJ').textContent = '-';
+      document.getElementById('vK').textContent = '0';
+      document.getElementById('vFound').textContent = '-';
+
+      const nar = document.getElementById('narrationBanner');
+      nar.className = 'narration-banner';
+      document.getElementById('narrationTitle').textContent = 'ΕΤΟΙΜΟΙ ΓΙΑ ΕΚΤΕΛΕΣΗ';
+      document.getElementById('narrationDesc').innerHTML =
+        `Πατήστε <strong>«▶ Επόμενο Βήμα»</strong> για να διαβαστούν οι ${athletes.length} αθλητές και να ξεκινήσει η καταμέτρηση ανά χώρα.`;
+
+      const bridge = document.getElementById('bridgeCard');
+      bridge.className = 'bridge-card';
+      document.getElementById('bridgeLeft').textContent = 'ΑΘΛΗΤΕΣ[i]';
+      document.getElementById('bridgeOp').textContent = '?';
+      document.getElementById('bridgeRight').textContent = 'ΧΩΡΕΣ[j]';
+      document.getElementById('bridgeFoot').textContent = 'Αναμονή';
+
+      document.querySelectorAll('.code-line').forEach(el => {
+        el.className = 'code-line';
+        const badge = el.querySelector('.eval-badge');
+        if (badge) badge.style.display = 'none';
+      });
+
+      document.getElementById('consoleBox').innerHTML =
+        '<span class="output-placeholder">Οθόνη εξόδου (3η επανάληψη ΓΡΑΨΕ ΧΩΡΕΣ[j], ΠΛΗΘΟΣ[j])...</span>';
+
+      renderColumns({
+        phase: 'idle',
+        i: null,
+        j: null,
+        k: 0,
+        athletesLoaded: false,
+        countries: [],
+        counts: [],
+        doneUpToI: 0
+      });
+    }
+
+    function toggleTheme() {
+      isDark = !isDark;
+      document.body.classList.toggle('dark', isDark);
+      document.getElementById('themeBtn').textContent = isDark ? '☀️ Φωτεινό' : '🌙 Σκούρο';
+    }
+
+    function toggleCodePanel() {
+      isCodeHidden = !isCodeHidden;
+      document.getElementById('mainSplit').classList.toggle('code-hidden', isCodeHidden);
+      document.getElementById('hideCodeBtn').textContent = isCodeHidden ? '👁️ Εμφάνιση Κώδικα' : '👁️ Απόκρυψη Κώδικα';
+    }
+
+    function onImplChange(val) {
+      stopAuto();
+      currentImpl = val;
+      loadDefaultCode();
+      resetSim();
+    }
+
+    function createAthletesForSize(datasetType, n) {
+      const size = Math.max(4, Math.min(30, Number(n) || 20));
+      if (datasetType === 'random') {
+        const list = [];
+        for (let i = 0; i < size; i++) {
+          const rnd = ARRAY_SIZE_POOLS.randomPool[Math.floor(Math.random() * ARRAY_SIZE_POOLS.randomPool.length)];
+          list.push(rnd);
+        }
+        return list;
+      }
+      const pool = ARRAY_SIZE_POOLS[datasetType] || ARRAY_SIZE_POOLS.balanced;
+      const list = [];
+      for (let i = 0; i < size; i++) {
+        list.push(pool[i % pool.length]);
+      }
+      return list;
+    }
+
+    function syncArraySizeUI(n) {
+      const badge = document.getElementById('headerSubBadge');
+      if (badge) badge.textContent = `Ενδεικτικά N = ${n} (Άσκηση: 15.000)`;
+      const sel = document.getElementById('arraySizeSelect');
+      if (sel) {
+        const strVal = String(n);
+        let opt = Array.from(sel.options).find(o => o.value === strVal);
+        if (!opt) {
+          opt = document.createElement('option');
+          opt.value = strVal;
+          opt.textContent = `${n} αθλητές`;
+          sel.appendChild(opt);
+        }
+        sel.value = strVal;
+      }
+    }
+
+    function onArraySizeChange(val) {
+      const n = Math.max(4, Math.min(30, parseInt(val, 10) || 20));
+      stopAuto();
+      const dsEl = document.getElementById('datasetSelect');
+      const dsType = dsEl ? dsEl.value : 'balanced';
+      athletes = createAthletesForSize(dsType, n);
+      syncArraySizeUI(n);
+      loadDefaultCode();
+      resetSim();
+    }
+
+    function onDatasetChange(val) {
+      stopAuto();
+      const sizeEl = document.getElementById('arraySizeSelect');
+      const n = sizeEl ? (parseInt(sizeEl.value, 10) || 20) : 20;
+      athletes = createAthletesForSize(val, n);
+      syncArraySizeUI(n);
+      loadDefaultCode();
+      resetSim();
+    }
+
+    function initApp() {
+      syncArraySizeUI(athletes.length);
+      loadDefaultCode();
+      resetSim();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
