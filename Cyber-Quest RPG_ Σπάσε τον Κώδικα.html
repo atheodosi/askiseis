@@ -257,7 +257,7 @@
         <div class="relative h-3 flex-1 overflow-hidden rounded-full border border-slate-700 bg-slate-900">
           <div id="hud-xp-bar" class="h-full rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-emerald-400 transition-all duration-500" style="width: 0%;"></div>
         </div>
-        <span id="hud-xp-text" class="font-hud text-[11px] font-bold text-amber-300">0 / 1200 XP</span>
+        <span id="hud-xp-text" class="font-hud text-[11px] font-bold text-amber-300">0 / 1350 XP</span>
       </div>
     </div>
   </header>
@@ -659,14 +659,14 @@
               <i class="fa-solid fa-scroll"></i>
               <span>1. Μοναδικά Passphrases</span>
             </div>
-            <p class="mt-1 text-xs text-slate-300">Μεγάλος εκθέτης <strong>L</strong> και ποτέ επαναχρησιμοποίηση του ίδιου κωδικού.</p>
+            <p class="mt-1 text-xs text-slate-300">Μεγάλος εκθέτης <strong>L</strong> για υψηλή υπολογιστική πολυπλοκότητα (N<sup>L</sup>).</p>
           </div>
           <div class="rounded-xl border border-emerald-500/30 bg-slate-950/90 p-3.5">
             <div class="flex items-center gap-2 text-emerald-300 font-bold text-sm">
-              <i class="fa-solid fa-vault"></i>
-              <span>2. Password Managers</span>
+              <i class="fa-solid fa-ban"></i>
+              <span>2. Ποτέ ίδιος κωδικός</span>
             </div>
-            <p class="mt-1 text-xs text-slate-300">Ασφαλής αποθήκευση τυχαίων κωδικών χωρίς να χρειάζεται απομνημόνευση.</p>
+            <p class="mt-1 text-xs text-slate-300">Αποφυγή επαναχρησιμοποίησης ώστε μια διαρροή (data breach) να μην εκθέτει όλους τους λογαριασμούς.</p>
           </div>
           <div class="rounded-xl border border-purple-500/30 bg-slate-950/90 p-3.5">
             <div class="flex items-center gap-2 text-purple-300 font-bold text-sm">
@@ -677,13 +677,68 @@
           </div>
         </div>
 
-        <!-- Bonus Side-Quest: Neal.fun -->
-        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-950/20 p-3.5">
+        <!-- NEW MISSION: Ομαδικό Φύλλο Αναστοχασμού & Αυτοαξιολόγησης (A4) ΠΡΙΝ ΤΟ neal.fun -->
+        <div class="mt-5 rounded-2xl border-2 border-amber-500/50 bg-slate-950/90 p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div class="flex items-center gap-2">
+              <span class="rounded-lg border border-amber-500/40 bg-amber-500/15 px-2.5 py-1 font-hud text-[10px] font-bold text-amber-300">
+                <i class="fa-solid fa-file-signature mr-1"></i>ΠΡΟΑΠΑΙΤΟΥΜΕΝΗ ΑΠΟΣΤΟΛΗ
+              </span>
+              <span class="rounded bg-emerald-500/15 px-2 py-0.5 font-hud text-[10px] font-bold text-emerald-300">+150 XP • +30 Shards</span>
+            </div>
+            <span id="badge-reflection-sheet" class="font-hud text-[11px] font-bold text-amber-300">
+              <i class="fa-solid fa-lock mr-1"></i>Κλειδώνει το neal.fun
+            </span>
+          </div>
+
+          <h4 class="font-rpg-title mt-3 text-base sm:text-lg font-black text-amber-300">
+            Αποστολή: Ομαδικό Φύλλο Αναστοχασμού &amp; Αυτοαξιολόγησης (A4)
+          </h4>
+          <p class="mt-2 text-xs sm:text-sm text-slate-200 leading-relaxed">
+            Πριν ξεκλειδώσετε την τελική Bonus Πρόκληση (<strong>The Password Game στο neal.fun</strong>), η ομάδα σας πρέπει να συμπληρώσει το εκτυπώσιμο <strong>Ομαδικό Φύλλο Αναστοχασμού, Ανατροφοδότησης &amp; Αυτοαξιολόγησης (9 ερωτήσεων)</strong>:
+          </p>
+          <ul class="mt-2.5 space-y-1.5 text-xs sm:text-sm text-slate-300 pl-4 list-disc">
+            <li><strong>Μέλος Α &amp; Μέλος Β</strong> απαντούν στις 3 ερωτήσεις τους (υπολογιστική πολυπλοκότητα <strong>N<sup>L</sup></strong>, passphrases, αποφυγή επαναχρησιμοποίησης κωδικών / data breaches &amp; 2FA / Passkeys).</li>
+            <li>Κάθε μέλος συμπληρώνει το πλαίσιο <strong>Στόχων &amp; Αυτοαξιολόγησης</strong> (Ναι / Μερικώς / Όχι) και αξιολογεί τις απαντήσεις του άλλου μέλους.</li>
+            <li>Μαζί συμπληρώνετε τις <strong>3 κοινές ερωτήσεις ανατροφοδότησης</strong> (checkboxes) για το μάθημα.</li>
+          </ul>
+
+          <div class="mt-4 space-y-3 rounded-xl border border-slate-800 bg-slate-900/90 p-3.5">
+            <label class="flex items-start gap-2.5 cursor-pointer text-xs sm:text-sm text-slate-100">
+              <input type="checkbox" id="q6-sheet-confirm" class="mt-0.5 h-4 w-4 rounded border-amber-400 bg-slate-950 text-amber-400 focus:ring-amber-400">
+              <span><strong>Ολοκληρώσαμε ως ομάδα το εκτυπώσιμο Φύλλο Αναστοχασμού, την ετεροαξιολόγηση και την αυτοαξιολόγηση</strong></span>
+            </label>
+
+            <div>
+              <label for="q6-sheet-code" class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1">
+                Όνομα Ομάδας / Συνθηματικό Επιβεβαίωσης:
+              </label>
+              <input type="text" id="q6-sheet-code" placeholder="π.χ. CyberTeam-2026"
+                class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none">
+            </div>
+
+            <p id="err-sheet" class="hidden text-xs font-bold text-rose-400"></p>
+
+            <div class="flex justify-end">
+              <button id="btn-unlock-nealfun" onclick="unlockNealFun()" type="button"
+                class="rpg-btn-gold rounded-xl px-5 py-2.5 font-hud text-xs font-black uppercase tracking-wider">
+                ΟΚ — Ξεκλείδωσε το neal.fun <i class="fa-solid fa-unlock-keyhole ml-1"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bonus Side-Quest: Neal.fun (LOCKED until Reflection Sheet is confirmed) -->
+        <div id="nealfun-locked-box" class="mt-4 flex items-center justify-between gap-3 rounded-xl border border-slate-700 bg-slate-900/70 p-3.5 text-xs sm:text-sm text-slate-400">
+          <span><i class="fa-solid fa-lock text-amber-400 mr-2"></i><strong>Bonus Side-Quest (neal.fun):</strong> Ολοκληρώστε πρώτα το Ομαδικό Φύλλο Αναστοχασμού (A4) παραπάνω για να ξεκλειδώσει.</span>
+        </div>
+
+        <div id="nealfun-unlocked-box" class="mt-4 hidden flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-amber-400/60 bg-amber-950/25 p-3.5">
           <div class="text-xs sm:text-sm text-amber-100">
-            <span class="font-bold text-amber-400"><i class="fa-solid fa-dragon mr-1"></i>Bonus Side-Quest:</span> Δοκιμάστε να επιβιώσετε στο σατιρικό <em>The Password Game</em>!
+            <span class="font-bold text-amber-400"><i class="fa-solid fa-dragon mr-1"></i>Bonus Side-Quest Ξεκλειδώθηκε:</span> Δοκιμάστε να επιβιώσετε στο σατιρικό <em>The Password Game</em>!
           </div>
           <a href="https://neal.fun/password-game/" target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-xl border border-amber-400/50 bg-amber-500/20 px-3.5 py-2 text-xs font-extrabold text-amber-300 transition hover:bg-amber-500/30">
+            class="inline-flex items-center gap-2 rounded-xl border border-amber-400/60 bg-amber-500/25 px-3.5 py-2 text-xs font-extrabold text-amber-200 transition hover:bg-amber-500/35">
             <i class="fa-solid fa-gamepad"></i>
             <span>neal.fun / Password Game</span>
           </a>
@@ -729,7 +784,7 @@
         </h2>
         <p class="mt-2 max-w-2xl text-sm sm:text-base text-slate-200">
           Απονέμεται στη συντεχνία <strong id="cert-guild-name" class="text-amber-300 text-lg">Cyber Guild</strong>
-          (<span id="cert-class-name" class="text-cyan-300 font-bold">Netrunner Rogue</span>) για την κατάκτηση του <strong>LV. 7 (1200 XP)</strong> και την επιτυχή ολοκλήρωση όλων των δοκιμασιών <em>Υπολογιστικής Πολυπλοκότητας (N<sup>L</sup>)</em>.
+          (<span id="cert-class-name" class="text-cyan-300 font-bold">Netrunner Rogue</span>) για την κατάκτηση του <strong>LV. 7 (1350 XP)</strong> και την επιτυχή ολοκλήρωση όλων των δοκιμασιών <em>Υπολογιστικής Πολυπλοκότητας (N<sup>L</sup>)</em>.
         </p>
 
         <!-- Legendary Loot Stats Box -->
@@ -954,7 +1009,9 @@
         q4Passphrase: '',
         q4Mnemonic: '',
         q5Comic: '',
-        q6Action: ''
+        q6Action: '',
+        sheetConfirmed: false,
+        sheetCode: ''
       }
     };
 
@@ -1114,7 +1171,7 @@
       document.getElementById('hud-rank-title').textContent = currentLevelObj.title;
       document.getElementById('hud-shards').textContent = state.shards;
 
-      const maxXp = 1200;
+      const maxXp = 1350;
       const pct = Math.min(100, Math.round((state.xp / maxXp) * 100));
       document.getElementById('hud-xp-bar').style.width = `${pct}%`;
       document.getElementById('hud-xp-text').textContent = `${state.xp} / ${maxXp} XP`;
@@ -1336,34 +1393,84 @@
         const mantissa = Math.pow(10, log10Combinations - exp).toFixed(2);
         nlDisplay = `${mantissa} × 10^${exp}`;
       }
-      document.getElementById('forge-nl').innerHTML = nlDisplay.replace(/\^(\d+)/, '<sup>$1</sup>');
+      document.getElementById('forge-nl').textContent = nlDisplay;
 
+      // GPU Brute-Force at 10^10 guesses/sec
       const log10Seconds = log10Combinations - 10;
-      document.getElementById('forge-time').textContent = formatCrackTime(log10Seconds);
+      let timeDisplay = '';
+      if (log10Seconds < 0) {
+        timeDisplay = '< 1 sec';
+      } else if (log10Seconds < Math.log10(60)) {
+        timeDisplay = `${Math.pow(10, log10Seconds).toFixed(1)} sec`;
+      } else if (log10Seconds < Math.log10(3600)) {
+        timeDisplay = `${(Math.pow(10, log10Seconds) / 60).toFixed(1)} λεπτά`;
+      } else if (log10Seconds < Math.log10(86400)) {
+        timeDisplay = `${(Math.pow(10, log10Seconds) / 3600).toFixed(1)} ώρες`;
+      } else if (log10Seconds < Math.log10(31536000)) {
+        timeDisplay = `${(Math.pow(10, log10Seconds) / 86400).toFixed(1)} μέρες`;
+      } else {
+        const log10Years = log10Seconds - Math.log10(31536000);
+        if (log10Years < 6) {
+          timeDisplay = `${Math.round(Math.pow(10, log10Years)).toLocaleString('el-GR')} χρόνια`;
+        } else if (log10Years < 9) {
+          timeDisplay = `${(Math.pow(10, log10Years) / 1e6).toFixed(1)} εκατ. χρόνια`;
+        } else {
+          const yExp = Math.floor(log10Years);
+          const yMant = Math.pow(10, log10Years - yExp).toFixed(1);
+          timeDisplay = `${yMant} × 10^${yExp} χρόνια`;
+        }
+      }
+      document.getElementById('forge-time').textContent = timeDisplay;
     }
 
-    function formatCrackTime(log10Sec) {
-      if (log10Sec < 0) return '< 1 δευτερόλεπτο';
-      const sec = Math.pow(10, Math.min(log10Sec, 15));
-      if (log10Sec < 2) return `${sec.toFixed(1)} δευτερόλεπτα`;
-      if (log10Sec < 3.55) return `${(sec / 60).toFixed(1)} λεπτά`;
-      if (log10Sec < 4.93) return `${(sec / 3600).toFixed(1)} ώρες`;
-      if (log10Sec < 7.5) return `${(sec / 86400).toFixed(1)} ημέρες`;
-
-      const log10Years = log10Sec - Math.log10(31557600);
-      if (log10Years < 3) return `${Math.round(Math.pow(10, log10Years))} χρόνια`;
-      if (log10Years < 6) return `${(Math.pow(10, log10Years) / 1e3).toFixed(1)} χιλ. χρόνια`;
-      if (log10Years < 9) return `${(Math.pow(10, log10Years) / 1e6).toFixed(1)} εκατ. χρόνια`;
-      if (log10Years < 12) return `${(Math.pow(10, log10Years) / 1e9).toFixed(1)} δισ. χρόνια`;
-      return `> 10^${Math.floor(log10Years)} χρόνια`;
-    }
-
-    // Quest 4 Passphrase Length Indicator
+    // Quest 4: Live Passphrase Length Indicator
     function updateQuest4Length() {
-      const val = document.getElementById('q4-passphrase').value;
-      const ind = document.getElementById('q4-len-indicator');
-      ind.textContent = `Μήκος L = ${val.length} / 14`;
-      ind.className = val.length >= 14 ? 'mono text-xs font-bold text-emerald-400' : 'mono text-xs font-bold text-amber-400';
+      const input = document.getElementById('q4-passphrase');
+      const indicator = document.getElementById('q4-len-indicator');
+      if (!input || !indicator) return;
+      const len = input.value.trim().length;
+      indicator.textContent = `Μήκος L = ${len} / 14`;
+      if (len >= 14) {
+        indicator.className = 'mono text-xs font-bold text-emerald-400';
+      } else {
+        indicator.className = 'mono text-xs font-bold text-amber-400';
+      }
+    }
+
+    // Unlock neal.fun after completing the printable A4 Reflection Sheet
+    function unlockNealFun() {
+      const errEl = document.getElementById('err-sheet');
+      errEl.classList.add('hidden');
+
+      const checked = document.getElementById('q6-sheet-confirm').checked;
+      const code = document.getElementById('q6-sheet-code').value.trim();
+
+      if (!checked) {
+        errEl.textContent = 'Επιβεβαιώστε πρώτα με το checkbox ότι η ομάδα σας ολοκλήρωσε το εκτυπώσιμο Φύλλο Αναστοχασμού (A4).';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (!code) {
+        errEl.textContent = 'Συμπληρώστε το όνομα ομάδας ή το συνθηματικό επιβεβαίωσης.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (!state.answers.sheetConfirmed) {
+        state.answers.sheetConfirmed = true;
+        state.answers.sheetCode = code;
+        state.xp = Math.min(1350, state.xp + 150);
+        state.shards += 30;
+        playRpgSound('levelup');
+        triggerRpgPopup('SHEET VERIFIED! +150 XP', 'Ξεκλειδώθηκε το neal.fun!', 'emerald');
+      } else {
+        state.answers.sheetCode = code;
+        playRpgSound('click');
+        triggerRpgPopup('ΕΠΙΒΕΒΑΙΩΣΗ ΕΝΗΜΕΡΩΘΗΚΕ!', '', 'gold');
+      }
+
+      saveState();
+      updateUI();
     }
 
     // Complete Quests 1..6
@@ -1432,6 +1539,11 @@
         xpReward = 200;
         shardReward = 40;
       } else if (qNum === 6) {
+        if (!state.answers.sheetConfirmed) {
+          errEl.textContent = 'Ολοκληρώστε πρώτα την επιβεβαίωση του Ομαδικού Φύλλου Αναστοχασμού (A4) για να ξεκλειδώσει το neal.fun και το Legendary Artifact!';
+          errEl.classList.remove('hidden');
+          return;
+        }
         const action = document.getElementById('q6-action').value.trim();
         if (!action) {
           errEl.textContent = 'Καταχωρήστε τη δέσμευση Ενεργού Πολίτη πριν πατήσετε ΟΚ.';
@@ -1446,7 +1558,7 @@
       // Award XP only the first time this quest is completed
       if (state.unlockedQuest < qNum + 1) {
         state.unlockedQuest = qNum + 1;
-        state.xp = Math.min(1200, state.xp + xpReward);
+        state.xp = Math.min(1350, state.xp + xpReward);
         state.shards += shardReward;
         playRpgSound('levelup');
 
@@ -1487,6 +1599,29 @@
       document.getElementById('q4-mnemonic').value = state.answers.q4Mnemonic || '';
       document.getElementById('q5-comic').value = state.answers.q5Comic || '';
       document.getElementById('q6-action').value = state.answers.q6Action || '';
+      document.getElementById('q6-sheet-confirm').checked = !!state.answers.sheetConfirmed;
+      document.getElementById('q6-sheet-code').value = state.answers.sheetCode || '';
+
+      const nealLocked = document.getElementById('nealfun-locked-box');
+      const nealUnlocked = document.getElementById('nealfun-unlocked-box');
+      const sheetBadge = document.getElementById('badge-reflection-sheet');
+      const unlockBtn = document.getElementById('btn-unlock-nealfun');
+
+      if (state.answers.sheetConfirmed) {
+        nealLocked.classList.add('hidden');
+        nealUnlocked.classList.remove('hidden');
+        nealUnlocked.classList.add('flex');
+        sheetBadge.className = 'font-hud text-[11px] font-bold text-emerald-300';
+        sheetBadge.innerHTML = '<i class="fa-solid fa-check-double mr-1"></i>Ξεκλειδώθηκε';
+        unlockBtn.innerHTML = 'Ενημέρωση Επιβεβαίωσης <i class="fa-solid fa-check ml-1"></i>';
+      } else {
+        nealLocked.classList.remove('hidden');
+        nealUnlocked.classList.add('hidden');
+        nealUnlocked.classList.remove('flex');
+        sheetBadge.className = 'font-hud text-[11px] font-bold text-amber-300';
+        sheetBadge.innerHTML = '<i class="fa-solid fa-lock mr-1"></i>Κλειδώνει το neal.fun';
+        unlockBtn.innerHTML = 'ΟΚ — Ξεκλείδωσε το neal.fun <i class="fa-solid fa-unlock-keyhole ml-1"></i>';
+      }
 
       updateForgeCalculator();
       updateQuest4Length();
@@ -1645,7 +1780,9 @@
           q4Passphrase: '',
           q4Mnemonic: '',
           q5Comic: '',
-          q6Action: ''
+          q6Action: '',
+          sheetConfirmed: false,
+          sheetCode: ''
         }
       };
 
