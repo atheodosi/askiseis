@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="el" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber-Quest RPG: Σπάσε τον Κώδικα (Β' ΓΕΛ)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Fira+Code:wght@500;600;700&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --rpg-gold: #f59e0b;
+      --rpg-gold-light: #fcd34d;
+      --rpg-obsidian: #0b0f19;
+      --rpg-panel: #111827;
+      --rpg-cyan: #06b6d4;
+      --rpg-emerald: #10b981;
+      --rpg-crimson: #f43f5e;
+    }
+
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      background-color: #070a12;
+      color: #e2e8f0;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(245, 158, 11, 0.08) 0%, transparent 38%),
+        radial-gradient(circle at 88% 22%, rgba(6, 182, 212, 0.09) 0%, transparent 42%),
+        radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.07) 0%, transparent 45%),
+        linear-gradient(rgba(15, 23, 42, 0.35) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.35) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    .font-rpg-title {
+      font-family: 'Cinzel', serif;
+    }
+    .font-hud {
+      font-family: 'Orbitron', sans-serif;
+    }
+    .mono {
+      font-family: 'Fira Code', monospace;
+    }
+
+    /* Ornate RPG Quest Card */
+    .rpg-panel {
+      position: relative;
+      background: linear-gradient(165deg, rgba(17, 24, 39, 0.94) 0%, rgba(9, 13, 24, 0.97) 100%);
+      border: 2px solid #334155;
+      box-shadow:
+        inset 0 0 24px rgba(0, 0, 0, 0.75),
+        0 14px 34px -10px rgba(0, 0, 0, 0.85);
+    }
+
+    .rpg-panel::before,
+    .rpg-panel::after {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: #f59e0b;
+      border-style: solid;
+      pointer-events: none;
+    }
+    .rpg-panel::before {
+      top: -2px;
+      left: -2px;
+      border-width: 3px 0 0 3px;
+      border-top-left-radius: 12px;
+    }
+    .rpg-panel::after {
+      bottom: -2px;
+      right: -2px;
+      border-width: 0 3px 3px 0;
+      border-bottom-right-radius: 12px;
+    }
+
+    .rpg-active-border {
+      border-color: #f59e0b !important;
+      box-shadow:
+        inset 0 0 24px rgba(245, 158, 11, 0.08),
+        0 0 25px rgba(245, 158, 11, 0.22);
+    }
+
+    .rpg-cleared-border {
+      border-color: #10b981 !important;
+      box-shadow:
+        inset 0 0 20px rgba(16, 185, 129, 0.08),
+        0 0 22px rgba(16, 185, 129, 0.18);
+    }
+
+    .rpg-btn-gold {
+      background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+      border: 1px solid #fde68a;
+      color: #090d16;
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
+      transition: all 0.18s ease;
+    }
+    .rpg-btn-gold:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+    .rpg-btn-gold:active {
+      transform: translateY(1px);
+    }
+
+    .rpg-btn-arcane {
+      background: linear-gradient(180deg, rgba(6, 182, 212, 0.2) 0%, rgba(14, 116, 144, 0.35) 100%);
+      border: 1px solid rgba(34, 211, 238, 0.55);
+      color: #67e8f9;
+      transition: all 0.18s ease;
+    }
+    .rpg-btn-arcane:hover {
+      background: linear-gradient(180deg, rgba(6, 182, 212, 0.32) 0%, rgba(14, 116, 144, 0.5) 100%);
+      box-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
+    }
+
+    /* Floating RPG Combat / XP Popup */
+    @keyframes floatUpFade {
+      0% { opacity: 0; transform: translate(-50%, 20px) scale(0.9); }
+      15% { opacity: 1; transform: translate(-50%, 0) scale(1.05); }
+      80% { opacity: 1; transform: translate(-50%, -18px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -35px) scale(0.95); }
+    }
+    .rpg-toast-anim {
+      animation: floatUpFade 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Heartbeat pulse for low HP */
+    @keyframes pulseHeart {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+    .heart-pulse {
+      animation: pulseHeart 1.2s infinite;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #certificate-section {
+        border: 4px solid #b45309 !important;
+        background: #fffbeb !important;
+        color: #0f172a !important;
+        box-shadow: none !important;
+      }
+      #certificate-section * {
+        color: #0f172a !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-20 selection:bg-amber-400 selection:text-slate-950">
+
+  <!-- FLOATING RPG NOTIFICATION POPUP (+XP / LEVEL UP / CRITICAL HIT) -->
+  <div id="rpg-popup-container" class="pointer-events-none fixed left-1/2 top-28 z-50 no-print"></div>
+
+  <!-- TOP RPG CHARACTER & PARTY HUD BAR -->
+  <header class="sticky top-0 z-40 border-b-2 border-amber-500/40 bg-slate-950/95 shadow-2xl backdrop-blur-md no-print">
+    <div class="mx-auto max-w-6xl px-3 py-2.5 sm:px-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+
+        <!-- Left: Character Avatar & Level Medallion -->
+        <div class="flex items-center gap-3">
+          <div class="relative">
+            <div id="hud-avatar-frame" class="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-2xl border-2 border-amber-400 bg-gradient-to-br from-slate-800 to-slate-950 text-amber-300 shadow-lg shadow-amber-500/20">
+              <i id="hud-avatar-icon" class="fa-solid fa-user-ninja text-xl sm:text-2xl"></i>
+            </div>
+            <span id="hud-level-badge" class="font-hud absolute -bottom-2 -right-2 rounded-lg border border-amber-300 bg-amber-500 px-1.5 py-0.5 text-[10px] font-black text-slate-950 shadow">
+              LV. 1
+            </span>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-rpg-title text-sm sm:text-base font-black tracking-wide text-amber-400">
+                CYBER-QUEST RPG
+              </span>
+              <span id="hud-rank-title" class="rounded-md border border-cyan-500/40 bg-cyan-500/10 px-2 py-0.5 font-hud text-[10px] font-bold uppercase tracking-wider text-cyan-300">
+                Novice Squire
+              </span>
+            </div>
+
+            <!-- Guild / Party Name & Squad Input -->
+            <div class="mt-1 flex flex-wrap items-center gap-2">
+              <div class="relative">
+                <i class="fa-solid fa-shield-halved absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px] text-amber-400"></i>
+                <input type="text" id="guild-name-input" oninput="savePartyInfo()" placeholder="Όνομα Guild / Ομάδας..."
+                  class="w-36 sm:w-44 rounded-lg border border-slate-700 bg-slate-900/90 py-1 pl-7 pr-2 text-xs font-bold text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none">
+              </div>
+              <div class="relative hidden md:block">
+                <i class="fa-solid fa-users absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px] text-cyan-400"></i>
+                <input type="text" id="squad-members-input" oninput="savePartyInfo()" placeholder="Μέλη Party..."
+                  class="w-44 rounded-lg border border-slate-700 bg-slate-900/90 py-1 pl-7 pr-2 text-xs font-semibold text-slate-200 placeholder-slate-500 focus:border-cyan-400 focus:outline-none">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center: Class Selector Pills -->
+        <div class="flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/90 p-1">
+          <button type="button" onclick="selectClass('rogue')" id="class-btn-rogue"
+            class="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition">
+            <i class="fa-solid fa-user-ninja"></i>
+            <span class="hidden sm:inline">Netrunner Rogue</span>
+          </button>
+          <button type="button" onclick="selectClass('paladin')" id="class-btn-paladin"
+            class="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span class="hidden sm:inline">Firewall Paladin</span>
+          </button>
+          <button type="button" onclick="selectClass('mage')" id="class-btn-mage"
+            class="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition">
+            <i class="fa-solid fa-hat-wizard"></i>
+            <span class="hidden sm:inline">Crypto Mage</span>
+          </button>
+        </div>
+
+        <!-- Right: HP Hearts, Cyber-Shards, Audio & Settings -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- HP Hearts (4 Attempts) -->
+          <div class="flex items-center gap-1 rounded-xl border border-rose-500/30 bg-rose-950/30 px-2.5 py-1.5" title="Ζωές Dungeon (4 Προσπάθειες)">
+            <span class="font-hud text-[10px] font-bold text-rose-300 mr-1">HP</span>
+            <i id="hp-heart-1" class="fa-solid fa-heart text-xs sm:text-sm text-rose-500"></i>
+            <i id="hp-heart-2" class="fa-solid fa-heart text-xs sm:text-sm text-rose-500"></i>
+            <i id="hp-heart-3" class="fa-solid fa-heart text-xs sm:text-sm text-rose-500"></i>
+            <i id="hp-heart-4" class="fa-solid fa-heart text-xs sm:text-sm text-rose-500"></i>
+          </div>
+
+          <!-- Cyber-Shards (Gold) -->
+          <div class="flex items-center gap-1.5 rounded-xl border border-amber-500/30 bg-amber-950/30 px-2.5 py-1.5" title="Cyber-Shards">
+            <i class="fa-solid fa-gem text-xs text-amber-400"></i>
+            <span id="hud-shards" class="font-hud text-xs font-bold text-amber-300">0</span>
+          </div>
+
+          <!-- Sound Toggle -->
+          <button type="button" onclick="toggleAudio()" id="btn-audio-toggle" title="Ήχοι RPG (On/Off)"
+            class="flex h-8 w-8 items-center justify-center rounded-xl border border-slate-700 bg-slate-900 text-slate-400 transition hover:border-cyan-400 hover:text-cyan-300">
+            <i id="icon-audio" class="fa-solid fa-volume-xmark text-xs"></i>
+          </button>
+
+          <!-- Teacher Settings Gear -->
+          <button type="button" onclick="openSettingsModal()" title="Ρυθμίσεις Εκπαιδευτικού & Επαναφορά"
+            class="flex h-8 w-8 items-center justify-center rounded-xl border border-slate-700 bg-slate-900 text-slate-300 transition hover:border-amber-400 hover:text-amber-300">
+            <i class="fa-solid fa-gear text-xs"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Row of HUD: XP Progress Bar -->
+      <div class="mt-2.5 flex items-center gap-3">
+        <span class="font-hud text-[10px] font-extrabold uppercase tracking-wider text-amber-400">XP</span>
+        <div class="relative h-3 flex-1 overflow-hidden rounded-full border border-slate-700 bg-slate-900">
+          <div id="hud-xp-bar" class="h-full rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-emerald-400 transition-all duration-500" style="width: 0%;"></div>
+        </div>
+        <span id="hud-xp-text" class="font-hud text-[11px] font-bold text-amber-300">0 / 1200 XP</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN QUEST ADVENTURE CONTAINER -->
+  <main class="mx-auto max-w-5xl px-4 pt-6 sm:px-6 space-y-7">
+
+    <!-- STAGE 0: BOSS DUNGEON — ΤΟ ΚΡΗΣΦΥΓΕΤΟ ΤΟΥ ΕΚΘΕΤΗ (5 ΣΦΡΑΓΙΔΕΣ) -->
+    <section id="stage-0" class="rpg-panel rpg-active-border rounded-2xl p-5 sm:p-7 transition-all">
+      <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-800 pb-4">
+        <div>
+          <div class="inline-flex items-center gap-2 rounded-lg border border-rose-500/40 bg-rose-500/15 px-3 py-1 font-hud text-[11px] font-bold text-rose-300 mb-2">
+            <i class="fa-solid fa-dungeon"></i>
+            <span>BOSS DUNGEON • ΣΤΑΔΙΟ 0</span>
+          </div>
+          <h2 class="font-rpg-title text-xl sm:text-2xl font-black text-white">
+            Το Κρησφύγετο του Εκθέτη — Οι 5 Σφραγίδες του N<sup>L</sup>
+          </h2>
+          <p class="mt-1 text-sm sm:text-base text-slate-300">
+            Παγιδευτήκατε στον Θάλαμο Κρυπτογράφησης! Σπάστε τις <strong>5 Σφραγίδες Υπολογιστικής Πολυπλοκότητας (χώρου αναζήτησης N<sup>L</sup>)</strong> για να ξεκλειδώσετε την Πύλη των Αποστολών (<span class="text-amber-400 font-bold">+300 XP</span>).
+          </p>
+        </div>
+
+        <!-- 5 Rune Seals Display -->
+        <div class="flex flex-col items-end gap-2">
+          <div class="flex items-center gap-1.5 rounded-xl border border-amber-500/40 bg-slate-950/90 px-3 py-2">
+            <span class="font-hud text-[10px] font-bold uppercase text-amber-400 mr-1">Rune Key:</span>
+            <span id="rune-0" class="mono flex h-7 w-7 items-center justify-center rounded border border-slate-700 bg-slate-900 text-sm font-bold text-slate-500">?</span>
+            <span id="rune-1" class="mono flex h-7 w-7 items-center justify-center rounded border border-slate-700 bg-slate-900 text-sm font-bold text-slate-500">?</span>
+            <span id="rune-2" class="mono flex h-7 w-7 items-center justify-center rounded border border-slate-700 bg-slate-900 text-sm font-bold text-slate-500">?</span>
+            <span id="rune-3" class="mono flex h-7 w-7 items-center justify-center rounded border border-slate-700 bg-slate-900 text-sm font-bold text-slate-500">?</span>
+            <span id="rune-4" class="mono flex h-7 w-7 items-center justify-center rounded border border-slate-700 bg-slate-900 text-sm font-bold text-slate-500">?</span>
+          </div>
+          <span class="font-hud text-[11px] font-bold text-rose-300">
+            <i class="fa-solid fa-skull mr-1"></i>Επιθέσεις στο Dungeon: <span id="dungeon-attempts-label">0 / 4</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Dungeon Lore & Mechanics Box -->
+      <div class="mt-4 rounded-xl border border-amber-500/25 bg-slate-950/80 p-3.5 text-xs sm:text-sm text-slate-300 flex items-start gap-3">
+        <i class="fa-solid fa-scroll text-amber-400 text-base mt-0.5"></i>
+        <div>
+          <span class="font-bold text-amber-300">Κανόνες του Dungeon:</span> Έχετε <strong>2 καθαρές προσπάθειες</strong> για <span class="mono text-emerald-400 font-bold">5/5</span>. Στην <strong>3η προσπάθεια</strong> ανοίγουν αυτόματα οι <em>Αρχαίοι Πάπυροι (Hints)</em> με τις μαθηματικές επεξηγήσεις. Στην <strong>4η προσπάθεια</strong>, αν η πύλη παραμένει κλειστή, ξεκλειδώνει το ξόρκι <em>Emergency Override Spell</em>!
+        </div>
+      </div>
+
+      <!-- 5 Locks Container -->
+      <div id="escape-questions-container" class="mt-5 space-y-4"></div>
+
+      <!-- Dungeon Feedback Banner -->
+      <div id="escape-feedback" class="mt-5 hidden rounded-xl p-4 text-sm"></div>
+
+      <!-- Dungeon Action Buttons -->
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+        <button id="btn-verify-escape" onclick="verifyEscapeRoom()" type="button"
+          class="rpg-btn-gold flex items-center gap-2 rounded-xl px-6 py-3 font-hud text-xs sm:text-sm font-black uppercase tracking-wider">
+          <i class="fa-solid fa-bolt"></i>
+          <span>Δοκιμή Σφραγίδων (5/5)</span>
+        </button>
+
+        <button id="btn-emergency-override" onclick="triggerEmergencyOverride()" type="button"
+          class="hidden items-center gap-2 rounded-xl border-2 border-purple-400 bg-purple-600/25 px-5 py-3 font-hud text-xs sm:text-sm font-bold text-purple-200 shadow-lg shadow-purple-500/20 transition hover:bg-purple-600/40">
+          <i class="fa-solid fa-wand-sparkles"></i>
+          <span>Emergency Override Spell (Παράκαμψη)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- MAIN QUEST LOG (6 PROGRESSIVE QUESTS) -->
+    <div id="quest-log-wrapper" class="space-y-7">
+
+      <!-- QUEST 1 (LVL 2): ΑΝΙΧΝΕΥΣΗ ΔΙΑΡΡΟΩΝ -->
+      <section id="quest-1" class="hidden rpg-panel rounded-2xl p-5 sm:p-7 transition-all">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-hud text-xs font-extrabold text-amber-400">MAIN QUEST 1 / 6</span>
+              <span class="rounded bg-amber-500/15 px-2 py-0.5 font-hud text-[10px] font-bold text-amber-300">+150 XP • +25 Shards</span>
+            </div>
+            <h3 class="font-rpg-title mt-1 text-lg sm:text-xl font-black text-white">
+              Αποστολή 1: Ανίχνευση Διαρροών (Have I Been Pwned)
+            </h3>
+          </div>
+          <span id="badge-quest-1" class="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-1 font-hud text-xs font-bold text-amber-300">
+            <i class="fa-solid fa-compass mr-1"></i>Ενεργή Αποστολή
+          </span>
+        </div>
+
+        <p class="mt-3 text-sm sm:text-base text-slate-300">
+          Εξερευνήστε το αρχείο διαρροών <strong>Have I Been Pwned</strong> και ελέγξτε πόσες φορές έχουν εκτεθεί κοινοί κωδικοί (π.χ. <span class="mono text-rose-400">123456</span>, <span class="mono text-rose-400">qwerty</span>, <span class="mono text-rose-400">olympiakos7</span>).
+        </p>
+
+        <div class="mt-3 rounded-xl border border-rose-500/35 bg-rose-950/30 p-3 text-xs sm:text-sm text-rose-200 flex items-center gap-2.5">
+          <i class="fa-solid fa-skull-crossbones text-rose-400 text-base"></i>
+          <span><strong>Κώδικας Τιμής Cyber-Hero:</strong> Μην πληκτρολογείτε <u>ποτέ</u> τους πραγματικούς προσωπικούς σας κωδικούς!</span>
+        </div>
+
+        <div class="mt-4">
+          <a id="link-hibp" href="https://haveibeenpwned.com/Passwords" target="_blank" rel="noopener noreferrer"
+            class="rpg-btn-arcane inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold">
+            <i class="fa-solid fa-portal-enter"></i>
+            <span>Άνοιγμα Πύλης: Have I Been Pwned</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+          </a>
+        </div>
+
+        <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="q1-pass" class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">
+              Κωδικός δοκιμής που ελέγξατε:
+            </label>
+            <input type="text" id="q1-pass" placeholder="π.χ. 123456"
+              class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 mono text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none">
+          </div>
+          <div>
+            <label for="q1-count" class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">
+              Πλήθος παραβιάσεων (Breaches):
+            </label>
+            <input type="text" id="q1-count" placeholder="π.χ. 42.000.000 φορές"
+              class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none">
+          </div>
+        </div>
+
+        <p id="err-q1" class="mt-3 hidden text-xs font-bold text-rose-400"></p>
+
+        <div class="mt-5 flex justify-end">
+          <button onclick="completeQuest(1)" type="button"
+            class="rpg-btn-gold rounded-xl px-6 py-2.5 font-hud text-xs font-black uppercase tracking-wider">
+            ΟΚ • Ολοκλήρωση Αποστολής 1 <i class="fa-solid fa-forward ml-1"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- QUEST 2 (LVL 3): Η ΨΕΥΔΑΙΣΘΗΣΗ ΤΗΣ ΑΣΦΑΛΕΙΑΣ & ΣΙΔΗΡΟΥΡΓΕΙΟ ΠΟΛΥΠΛΟΚΟΤΗΤΑΣ N^L -->
+      <section id="quest-2" class="hidden rpg-panel rounded-2xl p-5 sm:p-7 transition-all">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-hud text-xs font-extrabold text-amber-400">MAIN QUEST 2 / 6</span>
+              <span class="rounded bg-amber-500/15 px-2 py-0.5 font-hud text-[10px] font-bold text-amber-300">+150 XP • +25 Shards</span>
+            </div>
+            <h3 class="font-rpg-title mt-1 text-lg sm:text-xl font-black text-white">
+              Αποστολή 2: Η Ψευδαίσθηση της Ασφάλειας &amp; Πολυπλοκότητα N<sup>L</sup>
+            </h3>
+          </div>
+          <span id="badge-quest-2" class="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-1 font-hud text-xs font-bold text-amber-300">
+            <i class="fa-solid fa-compass mr-1"></i>Ενεργή Αποστολή
+          </span>
+        </div>
+
+        <p class="mt-3 text-sm sm:text-base text-slate-300">
+          Χρησιμοποιήστε το <strong>Σιδηρουργείο Πολυπλοκότητας (N<sup>L</sup>)</strong> για να συγκρίνετε έναν σύντομο κωδικό με σύμβολα (π.χ. <span class="mono text-rose-400">Kostas20!</span>) με μια μεγάλη φράση-κλειδί (π.χ. <span class="mono text-emerald-400">kafesplatanosthalassa</span>).
+        </p>
+
+        <!-- Interactive Complexity Forging Calculator -->
+        <div class="mt-4 rounded-2xl border border-cyan-500/35 bg-slate-950/90 p-4 sm:p-5">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <label for="q2-forge-input" class="font-hud text-xs font-bold uppercase tracking-wider text-cyan-300">
+              <i class="fa-solid fa-hammer mr-1.5"></i>Σιδηρουργείο Χώρου Αναζήτησης (N<sup>L</sup>)
+            </label>
+            <span class="mono text-[11px] text-slate-400">GPU Brute-Force: 10<sup>10</sup> δοκιμές/δευτ.</span>
+          </div>
+
+          <input type="text" id="q2-forge-input" oninput="updateForgeCalculator()" placeholder="Δοκιμάστε κωδικούς εδώ για να δείτε τον χώρο αναζήτησης N^L..."
+            class="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 mono text-sm sm:text-base text-cyan-200 placeholder-slate-500 focus:border-cyan-400 focus:outline-none">
+
+          <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="rounded-xl border border-slate-800 bg-slate-900/90 p-3">
+              <div class="text-[11px] font-bold text-slate-400">Βάση Αλφαβήτου (N)</div>
+              <div id="forge-n" class="mono mt-1 text-lg font-extrabold text-white">0</div>
+            </div>
+            <div class="rounded-xl border border-slate-800 bg-slate-900/90 p-3">
+              <div class="text-[11px] font-bold text-slate-400">Εκθέτης / Μήκος (L)</div>
+              <div id="forge-l" class="mono mt-1 text-lg font-extrabold text-cyan-400">0</div>
+            </div>
+            <div class="rounded-xl border border-slate-800 bg-slate-900/90 p-3">
+              <div class="text-[11px] font-bold text-slate-400">Χώρος Αναζήτησης (N<sup>L</sup>)</div>
+              <div id="forge-nl" class="mono mt-1 text-sm sm:text-base font-extrabold text-emerald-400">0</div>
+            </div>
+            <div class="rounded-xl border border-slate-800 bg-slate-900/90 p-3">
+              <div class="text-[11px] font-bold text-slate-400">Χρόνος Brute-Force</div>
+              <div id="forge-time" class="mono mt-1 text-sm sm:text-base font-extrabold text-amber-300">0 sec</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5">
+          <label for="q2-reflection" class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">
+            Ερώτηση Αναστοχασμού: Γιατί ένας κωδικός 16 πεζών γραμμάτων (26<sup>16</sup>) νικά έναν 8ψήφιο με σύμβολα (94<sup>8</sup>);
+          </label>
+          <input type="text" id="q2-reflection" placeholder="Γράψτε τη μαθηματική εξήγηση της ομάδας σας (π.χ. ο εκθέτης L αυξάνει εκθετικά τον χώρο αναζήτησης)..."
+            class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none">
+        </div>
+
+        <p id="err-q2" class="mt-3 hidden text-xs font-bold text-rose-400"></p>
+
+        <div class="mt-5 flex justify-end">
+          <button onclick="completeQuest(2)" type="button"
+            class="rpg-btn-gold rounded-xl px-6 py-2.5 font-hud text-xs font-black uppercase tracking-wider">
+            ΟΚ • Ολοκλήρωση Αποστολής 2 <i class="fa-solid fa-forward ml-1"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- QUEST 3 (LVL 4): ΠΑΙΧΝΙΔΙ 1 — ΠΟΣΟ ΓΡΗΓΟΡΑ ΠΕΦΤΕΙΣ; -->
+      <section id="quest-3" class="hidden rpg-panel rounded-2xl p-5 sm:p-7 transition-all">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-hud text-xs font-extrabold text-amber-400">MAIN QUEST 3 / 6</span>
+              <span class="rounded bg-amber-500/15 px-2 py-0.5 font-hud text-[10px] font-bold text-amber-300">+150 XP • +30 Shards</span>
+            </div>
+            <h3 class="font-rpg-title mt-1 text-lg sm:text-xl font-black text-white">
+              Αποστολή 3: Παιχνίδι 1 — «Πόσο Γρήγορα Πέφτεις;»
+            </h3>
+          </div>
+          <span id="badge-quest-3" class="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-1 font-hud text-xs font-bold text-amber-300">
+            <i class="fa-solid fa-compass mr-1"></i>Ενεργή Αποστολή
+          </span>
+        </div>
+
+        <p class="mt-3 text-sm sm:text-base text-slate-300">
+          Δοκιμάστε στον προσομοιωτή <strong>Security.org</strong> πρώτα ένα κλασικό μοτίβο (π.χ. <span class="mono text-rose-400">Kostas2020!</span>) και έπειτα ένα <strong>passphrase 4 λέξεων</strong>. Καταχωρήστε την ψήφο σας ανώνυμα στο <strong>Mentimeter</strong>!
+        </p>
+
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a id="link-security" href="https://www.security.org/how-secure-is-my-password/" target="_blank" rel="noopener noreferrer"
+            class="rpg-btn-arcane inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold">
+            <i class="fa-solid fa-gauge-high"></i>
+            <span>1. Security.org Checker</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+          </a>
+          <a id="link-menti" href="https://www.menti.com/alyz2yjkrvcn" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-xl border border-purple-400/50 bg-purple-600/20 px-4 py-2.5 text-sm font-bold text-purple-200 transition hover:bg-purple-600/35">
+            <i class="fa-solid fa-square-poll-vertical"></i>
+            <span>2. Ψηφοφορία Mentimeter</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+          </a>
+        </div>
+
+        <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="q3-weak-time" class="block text-xs font-bold uppercase tracking-wider text-rose-300 mb-1.5">
+              Χρόνος αντοχής αδύναμου κωδικού:
+            </label>
+            <input type="text" id="q3-weak-time" placeholder="π.χ. 39 λεπτά / ακαριαία"
+              class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none">
+          </div>
+          <div>
+            <label for="q3-strong-time" class="block text-xs font-bold uppercase tracking-wider text-emerald-300 mb-1.5">
+              Χρόνος αντοχής Passphrase 4 λέξεων:
+            </label>
+            <input type="text" id="q3-strong-time" placeholder="π.χ. 4 εκατομμύρια χρόνια"
+              class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none">
+          </div>
+        </div>
+
+        <p id="err-q3" class="mt-3 hidden text-xs font-bold text-rose-400"></p>
+
+        <div class="mt-5 flex justify-end">
+          <button onclick="completeQuest(3)" type="button"
+            class="rpg-btn-gold rounded-xl px-6 py-2.5 font-hud text-xs font-black uppercase tracking-wider">
+            ΟΚ • Ολοκλήρωση Αποστολής 3 <i class="fa-solid fa-forward ml-1"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- QUEST 4 (LVL 5): ΠΑΙΧΝΙΔΙ 2 — THE PASSWORD BATTLE (GUILD ARENA) -->
+      <section id="quest-4" class="hidden rpg-panel rounded-2xl p-5 sm:p-7 transition-all">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-hud text-xs font-extrabold text-amber-400">MAIN QUEST 4 / 6</span>
+              <span class="rounded bg-amber-500/15 px-2 py-0.5 font-hud text-[10px] font-bold text-amber-300">+200 XP • +40 Shards</span>
+            </div>
+            <h3 class="font-rpg-title mt-1 text-lg sm:text-xl font-black text-white">
+              Αποστολή 4: Παιχνίδι 2 — «The Password Battle» (Guild Arena)
+            </h3>
+          </div>
+          <span id="badge-quest-4" class="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-1 font-hud text-xs font-bold text-amber-300">
+            <i class="fa-solid fa-compass mr-1"></i>Ενεργή Αποστολή
+          </span>
+        </div>
+
+        <p class="mt-3 text-sm sm:text-base text-slate-300">
+          Σφυρηλατήστε το υπέρτατο <strong>Passphrase της Guild σας</strong> (τουλάχιστον <strong>14 χαρακτήρες</strong>, αντοχή &gt;10 εκατ. χρόνια) μαζί με έναν ευρηματικό <strong>μνημονικό κανόνα</strong>, και δημοσιεύστε το στην Αρένα του <strong>Padlet</strong>!
+        </p>
+
+        <div class="mt-4">
+          <a id="link-padlet" href="https://padlet.com/atheodosi_sch/passwords-l4x1n7woywzud1o5" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-xl border border-emerald-400/50 bg-emerald-600/20 px-4 py-2.5 text-sm font-bold text-emerald-200 transition hover:bg-emerald-600/35">
+            <i class="fa-solid fa-trophy"></i>
+            <span>Είσοδος στην Αρένα Padlet: The Password Battle</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+          </a>
+        </div>
+
+        <div class="mt-5 space-y-4">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="q4-passphrase" class="text-xs font-bold uppercase tracking-wider text-amber-300">
+                Passphrase Ομάδας (Ελάχιστο μήκος L ≥ 14):
+              </label>
+              <span id="q4-len-indicator" class="mono text-xs font-bold text-amber-400">Μήκος L = 0 / 14</span>
+            </div>
+            <input type="text" id="q4-passphrase" oninput="updateQuest4Length()" placeholder="π.χ. Kafes#Platanos$thalassa!88"
+              class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 mono text-sm text-emerald-300 placeholder-slate-500 focus:border-amber-400 focus:outline-none">
+          </div>
+
+          <div>
+            <label for="q4-mnemonic" class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">
+              Μνημονικός Κανόνας (Η νοητή ιστορία που σας βοηθά να το θυμάστε):
+            </label>
+            <textarea id="q4-mnemonic" rows="2" placeholder="π.χ. Πίνουμε καφέ κάτω από έναν πλάτανο στην παραλία το '88..."
+              class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"></textarea>
+          </div>
+        </div>
+
+        <p id="err-q4" class="mt-3 hidden text-xs font-bold text-rose-400"></p>
+
+        <div class="mt-5 flex justify-end">
+          <button onclick="completeQuest(4)" type="button"
+            class="rpg-btn-gold rounded-xl px-6 py-2.5 font-hud text-xs font-black uppercase tracking-wider">
+            ΟΚ • Ολοκλήρωση Αποστολής 4 <i class="fa-solid fa-forward ml-1"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- QUEST 5 (LVL 6): ΤΑ ΧΡΟΝΙΚΑ ΤΟΥ ΚΩΣΤΑ (MANGA ΚΟΜΙΚ) -->
+      <section id="quest-5" class="hidden rpg-panel rounded-2xl p-5 sm:p-7 transition-all">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-hud text-xs font-extrabold text-amber-400">MAIN QUEST 5 / 6</span>
+              <span class="rounded bg-amber-500/15 px-2 py-0.5 font-hud text-[10px] font-bold text-amber-300">+200 XP • +40 Shards</span>
+            </div>
+            <h3 class="font-rpg-title mt-1 text-lg sm:text-xl font-black text-white">
+              Αποστολή 5: Τα Χρονικά του Κώστα (Manga Κόμικ — Excalidraw)
+            </h3>
+          </div>
+          <span id="badge-quest-5" class="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-1 font-hud text-xs font-bold text-amber-300">
+            <i class="fa-solid fa-compass mr-1"></i>Ενεργή Αποστολή
+          </span>
+        </div>
+
+        <p class="mt-3 text-sm sm:text-base text-slate-300">
+          Μπείτε στον ζωντανό καμβά <strong>Excalidraw</strong> και συμπληρώστε τις κενές φυσαλίδες διαλόγου, εξηγώντας στον Κώστα γιατί έσπασε το <span class="mono text-rose-400">Kostas2020!</span> και πώς να φτιάξει ένα άθραυστο passphrase.
+        </p>
+
+        <div class="mt-4">
+          <a id="link-excalidraw" href="https://excalidraw.com/#room=49e80271b4003857e001,tdnrmEFziZNkBfPG4cK2cg" target="_blank" rel="noopener noreferrer"
+            class="rpg-btn-arcane inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold">
+            <i class="fa-solid fa-pen-nib"></i>
+            <span>Άνοιγμα Ζωντανού Καμβά Excalidraw</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+          </a>
+        </div>
+
+        <div class="mt-5">
+          <label for="q5-comic" class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">
+            Κεντρική συμβουλή ασφαλείας που γράψατε στις φυσαλίδες του κόμικ:
+          </label>
+          <input type="text" id="q5-comic" placeholder="π.χ. Το μήκος (εκθέτης L) νικάει τα σύμβολα — φτιάξε passphrase 4 λέξεων!"
+            class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none">
+        </div>
+
+        <p id="err-q5" class="mt-3 hidden text-xs font-bold text-rose-400"></p>
+
+        <div class="mt-5 flex justify-end">
+          <button onclick="completeQuest(5)" type="button"
+            class="rpg-btn-gold rounded-xl px-6 py-2.5 font-hud text-xs font-black uppercase tracking-wider">
+            ΟΚ • Τελική Αποστολή <i class="fa-solid fa-forward ml-1"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- QUEST 6 (LVL 7): ΤΕΛΙΚΗ ΑΣΠΙΔΑ & ΕΝΕΡΓΟΣ ΠΟΛΙΤΗΣ -->
+      <section id="quest-6" class="hidden rpg-panel rounded-2xl p-5 sm:p-7 transition-all">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-hud text-xs font-extrabold text-amber-400">FINAL QUEST 6 / 6</span>
+              <span class="rounded bg-amber-500/15 px-2 py-0.5 font-hud text-[10px] font-bold text-amber-300">+200 XP • +60 Shards</span>
+            </div>
+            <h3 class="font-rpg-title mt-1 text-lg sm:text-xl font-black text-white">
+              Αποστολή 6: Τελική Ασπίδα &amp; Ο Ρόλος του Ενεργού Πολίτη
+            </h3>
+          </div>
+          <span id="badge-quest-6" class="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-1 font-hud text-xs font-bold text-amber-300">
+            <i class="fa-solid fa-crown mr-1"></i>Τελική Δοκιμασία
+          </span>
+        </div>
+
+        <!-- 3 Digital Shields Inventory -->
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="rounded-xl border border-cyan-500/30 bg-slate-950/90 p-3.5">
+            <div class="flex items-center gap-2 text-cyan-300 font-bold text-sm">
+              <i class="fa-solid fa-scroll"></i>
+              <span>1. Μοναδικά Passphrases</span>
+            </div>
+            <p class="mt-1 text-xs text-slate-300">Μεγάλος εκθέτης <strong>L</strong> και ποτέ επαναχρησιμοποίηση του ίδιου κωδικού.</p>
+          </div>
+          <div class="rounded-xl border border-emerald-500/30 bg-slate-950/90 p-3.5">
+            <div class="flex items-center gap-2 text-emerald-300 font-bold text-sm">
+              <i class="fa-solid fa-vault"></i>
+              <span>2. Password Managers</span>
+            </div>
+            <p class="mt-1 text-xs text-slate-300">Ασφαλής αποθήκευση τυχαίων κωδικών χωρίς να χρειάζεται απομνημόνευση.</p>
+          </div>
+          <div class="rounded-xl border border-purple-500/30 bg-slate-950/90 p-3.5">
+            <div class="flex items-center gap-2 text-purple-300 font-bold text-sm">
+              <i class="fa-solid fa-fingerprint"></i>
+              <span>3. 2FA &amp; Passkeys</span>
+            </div>
+            <p class="mt-1 text-xs text-slate-300">Έλεγχος 2 παραγόντων και βιομετρικά Passkeys για απόλυτη άμυνα.</p>
+          </div>
+        </div>
+
+        <!-- Bonus Side-Quest: Neal.fun -->
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-950/20 p-3.5">
+          <div class="text-xs sm:text-sm text-amber-100">
+            <span class="font-bold text-amber-400"><i class="fa-solid fa-dragon mr-1"></i>Bonus Side-Quest:</span> Δοκιμάστε να επιβιώσετε στο σατιρικό <em>The Password Game</em>!
+          </div>
+          <a href="https://neal.fun/password-game/" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-xl border border-amber-400/50 bg-amber-500/20 px-3.5 py-2 text-xs font-extrabold text-amber-300 transition hover:bg-amber-500/30">
+            <i class="fa-solid fa-gamepad"></i>
+            <span>neal.fun / Password Game</span>
+          </a>
+        </div>
+
+        <div class="mt-5">
+          <label for="q6-action" class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">
+            Δέσμευση Ενεργού Πολίτη (ΣΒΑ 9 &amp; 16): Ποιο μέτρο θα εφαρμόσετε σήμερα και πώς θα ενημερώσετε τους συμμαθητές/οικογένειά σας;
+          </label>
+          <textarea id="q6-action" rows="2" placeholder="π.χ. Θα ενεργοποιήσω 2FA παντού και θα παρουσιάσω το manga κόμικ μας στους μαθητές της Α' ΓΕΛ..."
+            class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"></textarea>
+        </div>
+
+        <p id="err-q6" class="mt-3 hidden text-xs font-bold text-rose-400"></p>
+
+        <div class="mt-5 flex justify-end">
+          <button onclick="completeQuest(6)" type="button"
+            class="rpg-btn-gold rounded-xl px-6 py-3 font-hud text-xs sm:text-sm font-black uppercase tracking-wider">
+            ΟΚ • Κατάκτηση Legendary Artifact <i class="fa-solid fa-award ml-1"></i>
+          </button>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- FINAL REWARD: LEGENDARY ARTIFACT CERTIFICATE -->
+    <section id="certificate-section" class="hidden rpg-panel rpg-cleared-border rounded-2xl p-6 sm:p-9 transition-all">
+      <div class="flex flex-col items-center text-center">
+        <div class="relative mb-4">
+          <div class="flex h-24 w-24 items-center justify-center rounded-3xl border-2 border-amber-300 bg-gradient-to-br from-amber-400 via-yellow-500 to-emerald-500 text-slate-950 shadow-2xl shadow-amber-500/30">
+            <i class="fa-solid fa-shield-virus text-5xl"></i>
+          </div>
+          <span class="font-hud absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-amber-300 bg-slate-950 px-3 py-0.5 text-[10px] font-black uppercase tracking-widest text-amber-300">
+            LEGENDARY ARTIFACT
+          </span>
+        </div>
+
+        <span class="font-hud mt-2 text-xs font-bold uppercase tracking-widest text-emerald-400">
+          ΔΡΑΣΕΙΣ ΕΝΕΡΓΟΥ ΠΟΛΙΤΗ (ΣΒΑ 9 &amp; 16) • Β' ΓΕΛ
+        </span>
+        <h2 class="font-rpg-title mt-1 text-2xl sm:text-4xl font-black text-amber-300">
+          CYBER SHIELD LEGENDARY BADGE
+        </h2>
+        <p class="mt-2 max-w-2xl text-sm sm:text-base text-slate-200">
+          Απονέμεται στη συντεχνία <strong id="cert-guild-name" class="text-amber-300 text-lg">Cyber Guild</strong>
+          (<span id="cert-class-name" class="text-cyan-300 font-bold">Netrunner Rogue</span>) για την κατάκτηση του <strong>LV. 7 (1200 XP)</strong> και την επιτυχή ολοκλήρωση όλων των δοκιμασιών <em>Υπολογιστικής Πολυπλοκότητας (N<sup>L</sup>)</em>.
+        </p>
+
+        <!-- Legendary Loot Stats Box -->
+        <div class="mt-6 w-full max-w-2xl rounded-2xl border border-amber-500/40 bg-slate-950/90 p-5 text-left space-y-3 text-xs sm:text-sm">
+          <div class="flex flex-wrap justify-between gap-2 border-b border-slate-800 pb-2">
+            <span class="text-slate-400 font-semibold">Μέλη Party:</span>
+            <span id="cert-members" class="font-bold text-white">-</span>
+          </div>
+          <div class="flex flex-wrap justify-between gap-2 border-b border-slate-800 pb-2">
+            <span class="text-slate-400 font-semibold">Boss Dungeon (5 Σφραγίδες N<sup>L</sup>):</span>
+            <span id="cert-dungeon-score" class="mono font-bold text-emerald-400">5/5</span>
+          </div>
+          <div class="flex flex-wrap justify-between gap-2 border-b border-slate-800 pb-2">
+            <span class="text-slate-400 font-semibold">Σφυρηλατημένο Passphrase (L):</span>
+            <span id="cert-passphrase" class="mono font-bold text-cyan-300 break-all">-</span>
+          </div>
+          <div class="flex flex-wrap justify-between gap-2 border-b border-slate-800 pb-2">
+            <span class="text-slate-400 font-semibold">Μήνυμα Manga Κόμικ:</span>
+            <span id="cert-comic" class="font-semibold text-white text-right">-</span>
+          </div>
+          <div>
+            <span class="text-slate-400 font-semibold block mb-1">Δέσμευση Ενεργού Πολίτη (ΣΒΑ 9 &amp; 16):</span>
+            <p id="cert-action" class="font-bold text-emerald-300"></p>
+          </div>
+        </div>
+
+        <!-- Copy & Print Buttons -->
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3 no-print">
+          <button onclick="copyCertificate()" type="button"
+            class="rpg-btn-gold flex items-center gap-2 rounded-xl px-5 py-2.5 font-hud text-xs font-black uppercase tracking-wider">
+            <i class="fa-solid fa-copy"></i>
+            <span>Αντιγραφή Πιστοποιητικού</span>
+          </button>
+          <button onclick="window.print()" type="button"
+            class="flex items-center gap-2 rounded-xl border border-slate-600 bg-slate-800 px-5 py-2.5 font-hud text-xs font-bold uppercase text-white transition hover:bg-slate-700">
+            <i class="fa-solid fa-print"></i>
+            <span>Εκτύπωση / PDF</span>
+          </button>
+        </div>
+        <p id="copy-toast" class="mt-2.5 hidden text-xs font-bold text-emerald-400 no-print">
+          <i class="fa-solid fa-check-circle mr-1"></i>Το Legendary Badge αντιγράφηκε στο πρόχειρο!
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- TEACHER SETTINGS & RESET MODAL -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm no-print">
+    <div class="w-full max-w-lg rounded-2xl border-2 border-amber-500/50 bg-slate-900 p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div class="flex items-center gap-2.5 text-amber-400">
+          <i class="fa-solid fa-gear text-lg"></i>
+          <h3 class="font-rpg-title text-lg font-black text-white">Ρυθμίσεις Εκπαιδευτικού (Game Master)</h3>
+        </div>
+        <button onclick="closeSettingsModal()" type="button" class="text-slate-400 hover:text-white">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-3 text-xs">
+        <div>
+          <label for="cfg-menti" class="block font-bold text-slate-300 mb-1">Σύνδεσμος Mentimeter (Poll):</label>
+          <input type="url" id="cfg-menti"
+            class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 mono text-xs text-cyan-300 focus:border-amber-400 focus:outline-none">
+        </div>
+        <div>
+          <label for="cfg-padlet" class="block font-bold text-slate-300 mb-1">Σύνδεσμος Padlet (The Password Battle):</label>
+          <input type="url" id="cfg-padlet"
+            class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 mono text-xs text-cyan-300 focus:border-amber-400 focus:outline-none">
+        </div>
+        <div>
+          <label for="cfg-excalidraw" class="block font-bold text-slate-300 mb-1">Σύνδεσμος Excalidraw (Manga Κόμικ Room):</label>
+          <input type="url" id="cfg-excalidraw"
+            class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 mono text-xs text-cyan-300 focus:border-amber-400 focus:outline-none">
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-4">
+        <button onclick="triggerFullReset()" type="button"
+          class="flex items-center gap-1.5 rounded-xl border border-rose-500/50 bg-rose-600/20 px-4 py-2 text-xs font-extrabold text-rose-300 hover:bg-rose-600/35">
+          <i class="fa-solid fa-rotate-left"></i>
+          <span>Επαναφορά Προόδου Ομάδας</span>
+        </button>
+
+        <div class="flex gap-2">
+          <button onclick="closeSettingsModal()" type="button"
+            class="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2 text-xs font-bold text-slate-300 hover:bg-slate-700">
+            Κλείσιμο
+          </button>
+          <button onclick="saveTeacherSettings()" type="button"
+            class="rpg-btn-gold rounded-xl px-4 py-2 text-xs font-black">
+            Αποθήκευση Συνδέσμων
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cyber_quest_rpg_bgel_v1';
+
+    const DEFAULT_LINKS = {
+      menti: 'https://www.menti.com/alyz2yjkrvcn',
+      padlet: 'https://padlet.com/atheodosi_sch/passwords-l4x1n7woywzud1o5',
+      excalidraw: 'https://excalidraw.com/#room=49e80271b4003857e001,tdnrmEFziZNkBfPG4cK2cg'
+    };
+
+    const RPG_CLASSES = {
+      rogue: { name: 'Netrunner Rogue', icon: 'fa-user-ninja', color: 'text-cyan-300 border-cyan-400' },
+      paladin: { name: 'Firewall Paladin', icon: 'fa-shield-halved', color: 'text-amber-300 border-amber-400' },
+      mage: { name: 'Crypto Mage', icon: 'fa-hat-wizard', color: 'text-purple-300 border-purple-400' }
+    };
+
+    const LEVEL_RANKS = [
+      { level: 1, xp: 0, title: 'Novice Squire' },
+      { level: 2, xp: 300, title: 'Cipher Apprentice' },
+      { level: 3, xp: 450, title: 'Exponent Ranger' },
+      { level: 4, xp: 600, title: 'Hash Vanguard' },
+      { level: 5, xp: 800, title: 'Cryptomancer' },
+      { level: 6, xp: 1000, title: 'Cyber Guardian' },
+      { level: 7, xp: 1200, title: 'Grand Cyber Paladin' }
+    ];
+
+    // 5 Escape Room Questions on Computational Complexity (Search Space N^L)
+    const ESCAPE_QUESTIONS = [
+      {
+        id: 0,
+        title: 'Σφραγίδα #1 — Βάση (N) & Εκθέτης (L)',
+        digit: '7',
+        question: 'Ένα PIN κινητού αποτελείται από 4 ψηφία (0–9, άρα N = 10 επιλογές ανά θέση). Αν αλλάξουμε τη ρύθμιση σε PIN 6 ψηφίων, πόσες φορές περισσότερους συνδυασμούς περιέχει ο χώρος αναζήτησης N^L;',
+        options: [
+          'Α) 2 φορές περισσότερους',
+          'Β) 20 φορές περισσότερους',
+          'Γ) 100 φορές περισσότερους',
+          'Δ) 1.000 φορές περισσότερους'
+        ],
+        correct: 2,
+        hint: 'Αρχαίος Πάπυρος: Από 10⁴ = 10.000 συνδυασμούς πηγαίνουμε στους 10⁶ = 1.000.000. Επειδή 10⁶ / 10⁴ = 10² = 100, η προσθήκη 2 ψηφίων πολλαπλασιάζει τον χώρο αναζήτησης επί 100!'
+      },
+      {
+        id: 1,
+        title: 'Σφραγίδα #2 — Σύγκριση Βάσης N έναντι Εκθέτη L',
+        digit: '3',
+        question: 'Ένας συμμαθητής ισχυρίζεται: «Ο κωδικός μου 8 χαρακτήρων με όλα τα σύμβολα (N = 94) έχει μεγαλύτερη υπολογιστική πολυπλοκότητα από τη δική σου φράση 16 πεζών γραμμάτων (N = 26)». Ποια σχέση ισχύει για τον χώρο αναζήτησης N^L;',
+        options: [
+          'Α) 94⁸ > 26¹⁶ (έχει δίκιο)',
+          'Β) 26¹⁶ > 94⁸ (η φράση 16 χαρακτήρων είναι εκατομμύρια φορές πιο δυνατή)',
+          'Γ) Είναι περίπου ίσοι, γιατί 94 × 8 ≈ 26 × 16',
+          'Δ) Δεν μπορούμε να συγκρίνουμε χωρίς να ξέρουμε τα σύμβολα'
+        ],
+        correct: 1,
+        hint: 'Αρχαίος Πάπυρος: 94⁸ ≈ 6 × 10¹⁵, ενώ 26¹⁶ ≈ 4,3 × 10²². Ο διπλασιασμός του εκθέτη (L = 16) υπερισχύει συντριπτικά της αύξησης της βάσης (N = 94).'
+      },
+      {
+        id: 2,
+        title: 'Σφραγίδα #3 — Ρυθμός Αύξησης Εκθέτη κατά +1',
+        digit: '9',
+        question: 'Χρησιμοποιείς έναν κωδικό αποκλειστικά με πεζά αγγλικά γράμματα (N = 26). Αν προσθέσεις μόλις 1 επιπλέον γράμμα στο τέλος (μήκος L + 1), πώς αλλάζει ο χρόνος εξαντλητικής αναζήτησης (brute-force);',
+        options: [
+          'Α) Αυξάνεται κατά 26 δευτερόλεπτα',
+          'Β) Διπλασιάζεται (2×)',
+          'Γ) Πολλαπλασιάζεται επί 26 (26×)',
+          'Δ) Αυξάνεται κατά 26%'
+        ],
+        correct: 2,
+        hint: 'Αρχαίος Πάπυρος: Αφού N^(L+1) = N · N^L, κάθε επιπλέον χαρακτήρας πολλαπλασιάζει τον συνολικό χώρο αναζήτησης και τον χρόνο παραβίασης επί N (δηλαδή επί 26).'
+      },
+      {
+        id: 3,
+        title: 'Σφραγίδα #4 — Υπολογιστική Σκέψη & Αντίστροφη Επίλυση',
+        digit: '1',
+        question: 'Ένα script παραβίασης χρειάζεται 1 ώρα για να εξαντλήσει τον χώρο αναζήτησης ενός κωδικού ψηφίων (N = 10) μήκους L. Πόσο χρόνο θα χρειαστεί στη χειρότερη περίπτωση για κωδικό του ίδιου αλφαβήτου μήκους L + 3;',
+        options: [
+          'Α) 3 ώρες',
+          'Β) 30 ώρες',
+          'Γ) 100 ώρες',
+          'Δ) 1.000 ώρες'
+        ],
+        correct: 3,
+        hint: 'Αρχαίος Πάπυρος: 10^(L+3) / 10^L = 10³ = 1.000. Τρία επιπλέον ψηφία μετατρέπουν τη 1 ώρα σε 1.000 ώρες!'
+      },
+      {
+        id: 4,
+        title: 'Σφραγίδα #5 — BOSS SEAL: Υπολογιστική Πολυπλοκότητα Λέξεων',
+        digit: '4',
+        question: 'Φτιάχνεις ένα passphrase επιλέγοντας τυχαίες λέξεις από ένα λεξικό 2.000 κοινών λέξεων (N = 2.000). Πόσες λέξεις (L) χρειάζεσαι το ελάχιστο ώστε ο χώρος αναζήτησης (2.000^L) να ξεπεράσει το 10¹² (1 τρισεκατομμύριο συνδυασμούς);',
+        options: [
+          'Α) 2 λέξεις',
+          'Β) 3 λέξεις',
+          'Γ) 4 λέξεις',
+          'Δ) 12 λέξεις'
+        ],
+        correct: 2,
+        hint: 'Αρχαίος Πάπυρος: Με L=3 έχουμε 2.000³ = 8 × 10⁹ (8 δισ.), ενώ με L=4 έχουμε 2.000⁴ = 16 × 10¹² (16 τρισεκατομμύρια συνδυασμοί)!'
+      }
+    ];
+
+    let state = {
+      guildName: '',
+      squadMembers: '',
+      rpgClass: 'rogue',
+      audioEnabled: false,
+      xp: 0,
+      shards: 0,
+      links: { ...DEFAULT_LINKS },
+      escape: {
+        attempts: 0,
+        selected: [null, null, null, null, null],
+        solved: false,
+        overridden: false,
+        score: 0
+      },
+      unlockedQuest: 0, // 0 = dungeon only, 1..6 = active quests, 7 = artifact unlocked
+      answers: {
+        q1Pass: '',
+        q1Count: '',
+        q2Forge: '',
+        q2Reflection: '',
+        q3WeakTime: '',
+        q3StrongTime: '',
+        q4Passphrase: '',
+        q4Mnemonic: '',
+        q5Comic: '',
+        q6Action: ''
+      }
+    };
+
+    // Web Audio API RPG Sound Synthesizer
+    let audioCtx = null;
+    function playRpgSound(type) {
+      if (!state.audioEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'click') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(780, now + 0.07);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === 'damage') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(190, now);
+          osc.frequency.exponentialRampToValueAtTime(85, now + 0.25);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        } else if (type === 'levelup') {
+          const notes = [523.25, 659.25, 783.99, 1046.50];
+          notes.forEach((freq, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'triangle';
+            o.frequency.setValueAtTime(freq, now + idx * 0.09);
+            g.gain.setValueAtTime(0.1, now + idx * 0.09);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.22);
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.start(now + idx * 0.09);
+            o.stop(now + idx * 0.09 + 0.23);
+          });
+        }
+      } catch (e) {
+        // Ignore audio errors if blocked
+      }
+    }
+
+    function toggleAudio() {
+      state.audioEnabled = !state.audioEnabled;
+      saveState();
+      updateAudioIcon();
+      if (state.audioEnabled) playRpgSound('click');
+    }
+
+    function updateAudioIcon() {
+      const icon = document.getElementById('icon-audio');
+      const btn = document.getElementById('btn-audio-toggle');
+      if (state.audioEnabled) {
+        icon.className = 'fa-solid fa-volume-high text-xs text-cyan-300';
+        btn.classList.add('border-cyan-500/50');
+      } else {
+        icon.className = 'fa-solid fa-volume-xmark text-xs text-slate-400';
+        btn.classList.remove('border-cyan-500/50');
+      }
+    }
+
+    // Floating RPG Combat/XP Toast
+    function triggerRpgPopup(badgeText, subText, variant = 'gold') {
+      const container = document.getElementById('rpg-popup-container');
+      const el = document.createElement('div');
+      const styles = {
+        gold: 'border-amber-400 bg-slate-950/95 text-amber-300 shadow-amber-500/30',
+        emerald: 'border-emerald-400 bg-slate-950/95 text-emerald-300 shadow-emerald-500/30',
+        crimson: 'border-rose-500 bg-slate-950/95 text-rose-300 shadow-rose-500/30'
+      };
+      el.className = `rpg-toast-anim mb-2 rounded-2xl border-2 px-5 py-2.5 text-center shadow-2xl ${styles[variant] || styles.gold}`;
+      el.innerHTML = `
+        <div class="font-hud text-sm sm:text-base font-black tracking-wider">${badgeText}</div>
+        ${subText ? `<div class="text-xs font-bold text-white mt-0.5">${subText}</div>` : ''}
+      `;
+      container.appendChild(el);
+      setTimeout(() => {
+        if (el.parentNode) el.parentNode.removeChild(el);
+      }, 2650);
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = {
+            ...state,
+            ...parsed,
+            links: { ...DEFAULT_LINKS, ...(parsed.links || {}) }
+          };
+        }
+      } catch (e) {
+        console.error('Failed to load RPG state:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Failed to save RPG state:', e);
+      }
+    }
+
+    function savePartyInfo() {
+      state.guildName = document.getElementById('guild-name-input').value;
+      state.squadMembers = document.getElementById('squad-members-input').value;
+      saveState();
+      updateCertificateText();
+    }
+
+    function selectClass(classKey) {
+      state.rpgClass = classKey;
+      playRpgSound('click');
+      saveState();
+      updateClassUI();
+      updateCertificateText();
+    }
+
+    function updateClassUI() {
+      const current = RPG_CLASSES[state.rpgClass] || RPG_CLASSES.rogue;
+      document.getElementById('hud-avatar-icon').className = `fa-solid ${current.icon} text-xl sm:text-2xl`;
+      document.getElementById('hud-avatar-frame').className = `flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-2xl border-2 bg-gradient-to-br from-slate-800 to-slate-950 shadow-lg ${current.color}`;
+
+      ['rogue', 'paladin', 'mage'].forEach(k => {
+        const btn = document.getElementById(`class-btn-${k}`);
+        if (k === state.rpgClass) {
+          btn.className = 'flex items-center gap-1.5 rounded-lg bg-amber-500/20 border border-amber-400/60 px-2.5 py-1.5 text-xs font-extrabold text-amber-300 transition';
+        } else {
+          btn.className = 'flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-400 hover:text-white transition';
+        }
+      });
+    }
+
+    function updateHudStats() {
+      // Determine Level & Rank from XP
+      let currentLevelObj = LEVEL_RANKS[0];
+      for (const lvl of LEVEL_RANKS) {
+        if (state.xp >= lvl.xp) currentLevelObj = lvl;
+      }
+
+      document.getElementById('hud-level-badge').textContent = `LV. ${currentLevelObj.level}`;
+      document.getElementById('hud-rank-title').textContent = currentLevelObj.title;
+      document.getElementById('hud-shards').textContent = state.shards;
+
+      const maxXp = 1200;
+      const pct = Math.min(100, Math.round((state.xp / maxXp) * 100));
+      document.getElementById('hud-xp-bar').style.width = `${pct}%`;
+      document.getElementById('hud-xp-text').textContent = `${state.xp} / ${maxXp} XP`;
+
+      // Update 4 HP Hearts based on failed Dungeon attempts
+      const failedAttempts = state.escape.solved ? 0 : Math.min(4, state.escape.attempts);
+      const remainingHp = Math.max(0, 4 - failedAttempts);
+      for (let i = 1; i <= 4; i++) {
+        const heart = document.getElementById(`hp-heart-${i}`);
+        if (i <= remainingHp) {
+          heart.className = `fa-solid fa-heart text-xs sm:text-sm text-rose-500 ${remainingHp === 1 ? 'heart-pulse' : ''}`;
+        } else {
+          heart.className = 'fa-solid fa-heart-crack text-xs sm:text-sm text-slate-700';
+        }
+      }
+    }
+
+    // Render Escape Room Questions
+    function renderEscapeQuestions() {
+      const container = document.getElementById('escape-questions-container');
+      container.innerHTML = '';
+
+      const showHints = state.escape.attempts >= 3 && !state.escape.solved;
+
+      ESCAPE_QUESTIONS.forEach((q, qIdx) => {
+        const selectedOpt = state.escape.selected[qIdx];
+        const isCorrect = selectedOpt === q.correct;
+        const showPerQuestionStatus = state.escape.attempts > 0 && selectedOpt !== null;
+
+        let cardBorder = 'border-slate-800';
+        if (state.escape.solved || (showPerQuestionStatus && isCorrect)) {
+          cardBorder = 'border-emerald-500/60';
+        } else if (showPerQuestionStatus && !isCorrect) {
+          cardBorder = 'border-rose-500/60';
+        }
+
+        const qCard = document.createElement('div');
+        qCard.className = `rounded-xl border ${cardBorder} bg-slate-950/85 p-4 transition-all`;
+
+        let optionsHtml = '<div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">';
+        q.options.forEach((optText, oIdx) => {
+          const isChecked = selectedOpt === oIdx;
+          let btnStyle = 'border-slate-800 bg-slate-900/90 text-slate-300 hover:border-amber-500/50';
+          if (isChecked) {
+            btnStyle = 'border-amber-400 bg-amber-500/20 text-white font-bold';
+          }
+          if (state.escape.solved && oIdx === q.correct) {
+            btnStyle = 'border-emerald-400 bg-emerald-500/20 text-emerald-200 font-bold';
+          }
+
+          optionsHtml += `
+            <button type="button" onclick="selectEscapeOption(${qIdx}, ${oIdx})"
+              ${state.escape.solved ? 'disabled' : ''}
+              class="text-left rounded-xl border px-3.5 py-2.5 text-xs sm:text-sm transition ${btnStyle}">
+              ${optText}
+            </button>
+          `;
+        });
+        optionsHtml += '</div>';
+
+        const hintHtml = showHints ? `
+          <div class="mt-3 rounded-lg border border-amber-500/40 bg-amber-500/10 p-2.5 text-xs text-amber-200">
+            <i class="fa-solid fa-scroll text-amber-400 mr-1.5"></i>${q.hint}
+          </div>
+        ` : '';
+
+        qCard.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-hud text-[11px] font-bold text-amber-400">${q.title}</span>
+            ${(state.escape.solved || (showPerQuestionStatus && isCorrect))
+              ? `<span class="mono rounded border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 text-xs font-bold text-emerald-300"><i class="fa-solid fa-lock-open mr-1"></i>Rune: ${q.digit}</span>`
+              : `<span class="mono rounded bg-slate-900 px-2 py-0.5 text-xs text-slate-500"><i class="fa-solid fa-lock mr-1"></i>Σφραγισμένο</span>`
+            }
+          </div>
+          <p class="mt-2 text-sm sm:text-base font-bold text-white">${q.question}</p>
+          ${optionsHtml}
+          ${hintHtml}
+        `;
+        container.appendChild(qCard);
+      });
+
+      // Update Rune Digits in Stage 0 Header
+      ESCAPE_QUESTIONS.forEach((q, idx) => {
+        const rEl = document.getElementById(`rune-${idx}`);
+        const isRuneOpen = state.escape.solved || (state.escape.attempts > 0 && state.escape.selected[idx] === q.correct);
+        if (isRuneOpen) {
+          rEl.textContent = q.digit;
+          rEl.className = 'mono flex h-7 w-7 items-center justify-center rounded border border-emerald-400 bg-emerald-500/20 text-sm font-black text-emerald-300';
+        } else {
+          rEl.textContent = '?';
+          rEl.className = 'mono flex h-7 w-7 items-center justify-center rounded border border-slate-700 bg-slate-900 text-sm font-bold text-slate-500';
+        }
+      });
+
+      document.getElementById('dungeon-attempts-label').textContent = `${state.escape.attempts} / 4`;
+    }
+
+    function selectEscapeOption(qIdx, oIdx) {
+      if (state.escape.solved) return;
+      state.escape.selected[qIdx] = oIdx;
+      playRpgSound('click');
+      saveState();
+      renderEscapeQuestions();
+    }
+
+    function verifyEscapeRoom() {
+      const feedback = document.getElementById('escape-feedback');
+
+      if (state.escape.selected.includes(null)) {
+        feedback.className = 'mt-5 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-amber-200';
+        feedback.innerHTML = '<i class="fa-solid fa-circle-exclamation mr-2 text-amber-400"></i>Επιλέξτε απάντηση και στις 5 σφραγίδες υπολογιστικής πολυπλοκότητας πριν επιτεθείτε!';
+        feedback.classList.remove('hidden');
+        return;
+      }
+
+      state.escape.attempts += 1;
+
+      let correctCount = 0;
+      ESCAPE_QUESTIONS.forEach((q, idx) => {
+        if (state.escape.selected[idx] === q.correct) correctCount++;
+      });
+      state.escape.score = correctCount;
+
+      if (correctCount === 5) {
+        state.escape.solved = true;
+        if (state.unlockedQuest < 1) {
+          state.unlockedQuest = 1;
+          state.xp += 300;
+          state.shards += 50;
+        }
+        saveState();
+        renderEscapeQuestions();
+        updateUI();
+        playRpgSound('levelup');
+        triggerRpgPopup('CRITICAL CLEAR! +300 XP', 'LEVEL UP! LV. 2 — Cipher Apprentice', 'gold');
+
+        feedback.className = 'mt-5 rounded-xl border border-emerald-500/50 bg-emerald-500/15 p-4 text-sm text-emerald-200';
+        feedback.innerHTML = `
+          <div class="flex items-start gap-3">
+            <i class="fa-solid fa-trophy text-amber-400 text-2xl mt-0.5"></i>
+            <div>
+              <p class="font-bold text-white">DUNGEON CLEARED! Rune Key: <span class="mono text-amber-300">7-3-9-1-4</span></p>
+              <p class="mt-1">Σπάσατε και τις 5 σφραγίδες υπολογιστικής πολυπλοκότητας (5/5)! Κερδίσατε <strong>+300 XP</strong> και ξεκλειδώσατε την <strong>Αποστολή 1</strong>.</p>
+            </div>
+          </div>
+        `;
+        feedback.classList.remove('hidden');
+        return;
+      }
+
+      // Not 5/5 -> Lose 1 HP Heart
+      saveState();
+      renderEscapeQuestions();
+      updateHudStats();
+      playRpgSound('damage');
+      triggerRpgPopup('-1 HP HEART!', `Σπάσατε ${correctCount}/5 Σφραγίδες`, 'crimson');
+
+      const overrideBtn = document.getElementById('btn-emergency-override');
+
+      if (state.escape.attempts < 3) {
+        feedback.className = 'mt-5 rounded-xl border border-rose-500/50 bg-rose-500/15 p-4 text-sm text-rose-200';
+        feedback.innerHTML = `<i class="fa-solid fa-heart-crack mr-2 text-rose-400"></i><strong>Προσπάθεια ${state.escape.attempts}/2:</strong> Σπάσατε <strong>${correctCount}/5</strong> σφραγίδες. Διορθώστε όσες έχουν κόκκινο πλαίσιο!`;
+      } else if (state.escape.attempts === 3) {
+        feedback.className = 'mt-5 rounded-xl border border-amber-500/50 bg-amber-500/15 p-4 text-sm text-amber-200';
+        feedback.innerHTML = `<i class="fa-solid fa-scroll mr-2 text-amber-400"></i><strong>3η Προσπάθεια (${correctCount}/5):</strong> Αποκαλύφθηκαν οι <strong>Αρχαίοι Πάπυροι (Hints)</strong> κάτω από κάθε ερώτηση. Χρησιμοποιήστε τους για το 5/5!`;
+      } else {
+        feedback.className = 'mt-5 rounded-xl border border-purple-500/50 bg-purple-500/15 p-4 text-sm text-purple-200';
+        feedback.innerHTML = `<i class="fa-solid fa-wand-sparkles mr-2 text-purple-300"></i><strong>4η Προσπάθεια (${correctCount}/5):</strong> Το ξόρκι <strong>Emergency Override Spell</strong> είναι πλέον διαθέσιμο αν θέλετε να προχωρήσετε στις αποστολές.`;
+        overrideBtn.classList.remove('hidden');
+        overrideBtn.classList.add('inline-flex');
+      }
+      feedback.classList.remove('hidden');
+    }
+
+    function triggerEmergencyOverride() {
+      state.escape.overridden = true;
+      if (state.unlockedQuest < 1) {
+        state.unlockedQuest = 1;
+        state.xp += 150;
+        state.shards += 20;
+      }
+      saveState();
+      updateUI();
+      playRpgSound('levelup');
+      triggerRpgPopup('OVERRIDE SPELL! +150 XP', 'Η Πύλη των Αποστολών Άνοιξε!', 'emerald');
+
+      const feedback = document.getElementById('escape-feedback');
+      feedback.className = 'mt-5 rounded-xl border border-purple-500/50 bg-purple-500/15 p-4 text-sm text-purple-200';
+      feedback.innerHTML = `<i class="fa-solid fa-unlock mr-2 text-purple-300"></i><strong>Emergency Override Ενεργοποιήθηκε:</strong> Η Αποστολή 1 ξεκλείδωσε παρακάτω!`;
+      feedback.classList.remove('hidden');
+    }
+
+    // Quest 2: Complexity Forging Calculator
+    function updateForgeCalculator() {
+      const phrase = document.getElementById('q2-forge-input').value;
+      const L = phrase.length;
+
+      let N = 0;
+      if (/[a-zα-ω]/.test(phrase)) N += 26;
+      if (/[A-ZΑ-Ω]/.test(phrase)) N += 26;
+      if (/[0-9]/.test(phrase)) N += 10;
+      if (/[^a-zA-Zα-ωΑ-Ω0-9]/.test(phrase)) N += 32;
+
+      document.getElementById('forge-n').textContent = N;
+      document.getElementById('forge-l').textContent = L;
+
+      if (L === 0 || N === 0) {
+        document.getElementById('forge-nl').textContent = '0';
+        document.getElementById('forge-time').textContent = '0 sec';
+        return;
+      }
+
+      const log10Combinations = L * Math.log10(N);
+      let nlDisplay = '';
+      if (log10Combinations < 9) {
+        nlDisplay = Math.round(Math.pow(N, L)).toLocaleString('el-GR');
+      } else {
+        const exp = Math.floor(log10Combinations);
+        const mantissa = Math.pow(10, log10Combinations - exp).toFixed(2);
+        nlDisplay = `${mantissa} × 10^${exp}`;
+      }
+      document.getElementById('forge-nl').innerHTML = nlDisplay.replace(/\^(\d+)/, '<sup>$1</sup>');
+
+      const log10Seconds = log10Combinations - 10;
+      document.getElementById('forge-time').textContent = formatCrackTime(log10Seconds);
+    }
+
+    function formatCrackTime(log10Sec) {
+      if (log10Sec < 0) return '< 1 δευτερόλεπτο';
+      const sec = Math.pow(10, Math.min(log10Sec, 15));
+      if (log10Sec < 2) return `${sec.toFixed(1)} δευτερόλεπτα`;
+      if (log10Sec < 3.55) return `${(sec / 60).toFixed(1)} λεπτά`;
+      if (log10Sec < 4.93) return `${(sec / 3600).toFixed(1)} ώρες`;
+      if (log10Sec < 7.5) return `${(sec / 86400).toFixed(1)} ημέρες`;
+
+      const log10Years = log10Sec - Math.log10(31557600);
+      if (log10Years < 3) return `${Math.round(Math.pow(10, log10Years))} χρόνια`;
+      if (log10Years < 6) return `${(Math.pow(10, log10Years) / 1e3).toFixed(1)} χιλ. χρόνια`;
+      if (log10Years < 9) return `${(Math.pow(10, log10Years) / 1e6).toFixed(1)} εκατ. χρόνια`;
+      if (log10Years < 12) return `${(Math.pow(10, log10Years) / 1e9).toFixed(1)} δισ. χρόνια`;
+      return `> 10^${Math.floor(log10Years)} χρόνια`;
+    }
+
+    // Quest 4 Passphrase Length Indicator
+    function updateQuest4Length() {
+      const val = document.getElementById('q4-passphrase').value;
+      const ind = document.getElementById('q4-len-indicator');
+      ind.textContent = `Μήκος L = ${val.length} / 14`;
+      ind.className = val.length >= 14 ? 'mono text-xs font-bold text-emerald-400' : 'mono text-xs font-bold text-amber-400';
+    }
+
+    // Complete Quests 1..6
+    function completeQuest(qNum) {
+      const errEl = document.getElementById(`err-q${qNum}`);
+      errEl.classList.add('hidden');
+
+      let xpReward = 150;
+      let shardReward = 25;
+
+      if (qNum === 1) {
+        const pass = document.getElementById('q1-pass').value.trim();
+        const count = document.getElementById('q1-count').value.trim();
+        if (!pass || !count) {
+          errEl.textContent = 'Συμπληρώστε και τα δύο πεδία της Αποστολής 1 πριν πατήσετε ΟΚ.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        state.answers.q1Pass = pass;
+        state.answers.q1Count = count;
+      } else if (qNum === 2) {
+        const refl = document.getElementById('q2-reflection').value.trim();
+        if (!refl) {
+          errEl.textContent = 'Γράψτε τη μαθηματική εξήγηση για τον εκθέτη L πριν πατήσετε ΟΚ.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        state.answers.q2Forge = document.getElementById('q2-forge-input').value.trim();
+        state.answers.q2Reflection = refl;
+      } else if (qNum === 3) {
+        const weakT = document.getElementById('q3-weak-time').value.trim();
+        const strongT = document.getElementById('q3-strong-time').value.trim();
+        if (!weakT || !strongT) {
+          errEl.textContent = 'Καταχωρήστε και τους δύο χρόνους αντοχής πριν πατήσετε ΟΚ.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        state.answers.q3WeakTime = weakT;
+        state.answers.q3StrongTime = strongT;
+        shardReward = 30;
+      } else if (qNum === 4) {
+        const phrase = document.getElementById('q4-passphrase').value.trim();
+        const mnemonic = document.getElementById('q4-mnemonic').value.trim();
+        if (phrase.length < 14) {
+          errEl.textContent = `Το Passphrase έχει μήκος L = ${phrase.length}. Απαιτούνται τουλάχιστον 14 χαρακτήρες για υψηλή πολυπλοκότητα (N^L)!`;
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (!mnemonic) {
+          errEl.textContent = 'Συμπληρώστε τον μνημονικό κανόνα της ομάδας σας πριν πατήσετε ΟΚ.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        state.answers.q4Passphrase = phrase;
+        state.answers.q4Mnemonic = mnemonic;
+        xpReward = 200;
+        shardReward = 40;
+      } else if (qNum === 5) {
+        const comic = document.getElementById('q5-comic').value.trim();
+        if (!comic) {
+          errEl.textContent = 'Γράψτε τη συμβουλή ασφαλείας του κόμικ πριν πατήσετε ΟΚ.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        state.answers.q5Comic = comic;
+        xpReward = 200;
+        shardReward = 40;
+      } else if (qNum === 6) {
+        const action = document.getElementById('q6-action').value.trim();
+        if (!action) {
+          errEl.textContent = 'Καταχωρήστε τη δέσμευση Ενεργού Πολίτη πριν πατήσετε ΟΚ.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        state.answers.q6Action = action;
+        xpReward = 200;
+        shardReward = 60;
+      }
+
+      // Award XP only the first time this quest is completed
+      if (state.unlockedQuest < qNum + 1) {
+        state.unlockedQuest = qNum + 1;
+        state.xp = Math.min(1200, state.xp + xpReward);
+        state.shards += shardReward;
+        playRpgSound('levelup');
+
+        const nextLvl = LEVEL_RANKS.find(r => r.level === qNum + 2) || LEVEL_RANKS[LEVEL_RANKS.length - 1];
+        triggerRpgPopup(
+          `QUEST CLEARED! +${xpReward} XP`,
+          qNum < 6 ? `LEVEL UP! LV. ${nextLvl.level} — ${nextLvl.title}` : 'LEGENDARY ARTIFACT UNLOCKED!',
+          'emerald'
+        );
+      } else {
+        playRpgSound('click');
+        triggerRpgPopup('ΑΠΑΝΤΗΣΗ ΕΝΗΜΕΡΩΘΗΚΕ!', '', 'gold');
+      }
+
+      saveState();
+      updateUI();
+
+      const nextTarget = qNum < 6
+        ? document.getElementById(`quest-${qNum + 1}`)
+        : document.getElementById('certificate-section');
+      if (nextTarget) {
+        nextTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function updateUI() {
+      // Restore party info & inputs
+      document.getElementById('guild-name-input').value = state.guildName || '';
+      document.getElementById('squad-members-input').value = state.squadMembers || '';
+
+      document.getElementById('q1-pass').value = state.answers.q1Pass || '';
+      document.getElementById('q1-count').value = state.answers.q1Count || '';
+      document.getElementById('q2-forge-input').value = state.answers.q2Forge || '';
+      document.getElementById('q2-reflection').value = state.answers.q2Reflection || '';
+      document.getElementById('q3-weak-time').value = state.answers.q3WeakTime || '';
+      document.getElementById('q3-strong-time').value = state.answers.q3StrongTime || '';
+      document.getElementById('q4-passphrase').value = state.answers.q4Passphrase || '';
+      document.getElementById('q4-mnemonic').value = state.answers.q4Mnemonic || '';
+      document.getElementById('q5-comic').value = state.answers.q5Comic || '';
+      document.getElementById('q6-action').value = state.answers.q6Action || '';
+
+      updateForgeCalculator();
+      updateQuest4Length();
+      updateClassUI();
+      updateHudStats();
+      updateAudioIcon();
+
+      // Apply links
+      document.getElementById('link-menti').href = state.links.menti || DEFAULT_LINKS.menti;
+      document.getElementById('link-padlet').href = state.links.padlet || DEFAULT_LINKS.padlet;
+      document.getElementById('link-excalidraw').href = state.links.excalidraw || DEFAULT_LINKS.excalidraw;
+
+      // Stage 0 styling
+      const stage0 = document.getElementById('stage-0');
+      if (state.escape.solved) {
+        stage0.classList.remove('rpg-active-border');
+        stage0.classList.add('rpg-cleared-border');
+        const btn = document.getElementById('btn-verify-escape');
+        btn.disabled = true;
+        btn.className = 'flex items-center gap-2 rounded-xl border border-emerald-400/50 bg-emerald-500/20 px-5 py-3 font-hud text-xs font-extrabold text-emerald-300 cursor-default';
+        btn.innerHTML = '<i class="fa-solid fa-check-double"></i><span>Σφραγίδες Ανοιχτές (5/5)</span>';
+      } else if (state.escape.attempts >= 4) {
+        const overrideBtn = document.getElementById('btn-emergency-override');
+        overrideBtn.classList.remove('hidden');
+        overrideBtn.classList.add('inline-flex');
+      }
+
+      // Quests 1..6 visibility & borders
+      for (let i = 1; i <= 6; i++) {
+        const sec = document.getElementById(`quest-${i}`);
+        const badge = document.getElementById(`badge-quest-${i}`);
+        if (state.unlockedQuest >= i) {
+          sec.classList.remove('hidden');
+          if (state.unlockedQuest > i) {
+            sec.classList.remove('rpg-active-border');
+            sec.classList.add('rpg-cleared-border');
+            badge.className = 'rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 font-hud text-xs font-bold text-emerald-300';
+            badge.innerHTML = '<i class="fa-solid fa-check mr-1"></i>Ολοκληρώθηκε';
+          } else {
+            sec.classList.add('rpg-active-border');
+          }
+        } else {
+          sec.classList.add('hidden');
+        }
+      }
+
+      // Certificate visibility
+      const certSec = document.getElementById('certificate-section');
+      if (state.unlockedQuest >= 7) {
+        certSec.classList.remove('hidden');
+        updateCertificateText();
+      } else {
+        certSec.classList.add('hidden');
+      }
+    }
+
+    function updateCertificateText() {
+      const guild = state.guildName.trim() || 'Cyber Guild (Β\' ΓΕΛ)';
+      const members = state.squadMembers.trim() || 'Ομάδα Ηρώων Κυβερνοασφάλειας';
+      const cls = RPG_CLASSES[state.rpgClass] || RPG_CLASSES.rogue;
+
+      document.getElementById('cert-guild-name').textContent = guild;
+      document.getElementById('cert-class-name').textContent = cls.name;
+      document.getElementById('cert-members').textContent = members;
+
+      const dScore = state.escape.solved
+        ? `5/5 (${state.escape.attempts} προσπ.)`
+        : `${state.escape.score}/5 (Override Spell)`;
+      document.getElementById('cert-dungeon-score').textContent = dScore;
+
+      const phrase = state.answers.q4Passphrase || '-';
+      document.getElementById('cert-passphrase').textContent = `${phrase} (L = ${phrase.length})`;
+      document.getElementById('cert-comic').textContent = state.answers.q5Comic || '-';
+      document.getElementById('cert-action').textContent = state.answers.q6Action || '-';
+    }
+
+    function copyCertificate() {
+      const guild = state.guildName.trim() || 'Cyber Guild (Β\' ΓΕΛ)';
+      const cls = RPG_CLASSES[state.rpgClass] || RPG_CLASSES.rogue;
+      const text = [
+        '🛡️ CYBER SHIELD LEGENDARY BADGE — Cyber-Quest RPG (Β\' ΓΕΛ)',
+        `Guild: ${guild} (${cls.name})`,
+        `Μέλη Party: ${state.squadMembers || '-'}`,
+        `Επίπεδο: LV. 7 (${state.xp} XP | ${state.shards} Cyber-Shards)`,
+        `Boss Dungeon (Υπολογιστική Πολυπλοκότητα N^L): ${document.getElementById('cert-dungeon-score').textContent}`,
+        `Passphrase Ομάδας: ${state.answers.q4Passphrase} (L=${state.answers.q4Passphrase.length})`,
+        `Συμβουλή Manga Κόμικ: ${state.answers.q5Comic}`,
+        `Δέσμευση Ενεργού Πολίτη (ΣΒΑ 9 & 16): ${state.answers.q6Action}`
+      ].join('\n');
+
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+
+      playRpgSound('click');
+      const toast = document.getElementById('copy-toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3500);
+    }
+
+    // Teacher Settings Modal
+    function openSettingsModal() {
+      document.getElementById('cfg-menti').value = state.links.menti || DEFAULT_LINKS.menti;
+      document.getElementById('cfg-padlet').value = state.links.padlet || DEFAULT_LINKS.padlet;
+      document.getElementById('cfg-excalidraw').value = state.links.excalidraw || DEFAULT_LINKS.excalidraw;
+
+      const modal = document.getElementById('settings-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSettingsModal() {
+      const modal = document.getElementById('settings-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveTeacherSettings() {
+      state.links.menti = document.getElementById('cfg-menti').value.trim() || DEFAULT_LINKS.menti;
+      state.links.padlet = document.getElementById('cfg-padlet').value.trim() || DEFAULT_LINKS.padlet;
+      state.links.excalidraw = document.getElementById('cfg-excalidraw').value.trim() || DEFAULT_LINKS.excalidraw;
+      saveState();
+      updateUI();
+      closeSettingsModal();
+      triggerRpgPopup('ΡΥΘΜΙΣΕΙΣ ΑΠΟΘΗΚΕΥΤΗΚΑΝ!', 'Οι σύνδεσμοι ενημερώθηκαν', 'gold');
+    }
+
+    function triggerFullReset() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = {
+        guildName: '',
+        squadMembers: '',
+        rpgClass: 'rogue',
+        audioEnabled: state.audioEnabled,
+        xp: 0,
+        shards: 0,
+        links: { ...DEFAULT_LINKS },
+        escape: {
+          attempts: 0,
+          selected: [null, null, null, null, null],
+          solved: false,
+          overridden: false,
+          score: 0
+        },
+        unlockedQuest: 0,
+        answers: {
+          q1Pass: '',
+          q1Count: '',
+          q2Forge: '',
+          q2Reflection: '',
+          q3WeakTime: '',
+          q3StrongTime: '',
+          q4Passphrase: '',
+          q4Mnemonic: '',
+          q5Comic: '',
+          q6Action: ''
+        }
+      };
+
+      const stage0 = document.getElementById('stage-0');
+      stage0.classList.remove('rpg-cleared-border');
+      stage0.classList.add('rpg-active-border');
+
+      const btn = document.getElementById('btn-verify-escape');
+      btn.disabled = false;
+      btn.className = 'rpg-btn-gold flex items-center gap-2 rounded-xl px-6 py-3 font-hud text-xs sm:text-sm font-black uppercase tracking-wider';
+      btn.innerHTML = '<i class="fa-solid fa-bolt"></i><span>Δοκιμή Σφραγίδων (5/5)</span>';
+
+      const overrideBtn = document.getElementById('btn-emergency-override');
+      overrideBtn.classList.add('hidden');
+      overrideBtn.classList.remove('inline-flex');
+
+      document.getElementById('escape-feedback').classList.add('hidden');
+
+      closeSettingsModal();
+      renderEscapeQuestions();
+      updateUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderEscapeQuestions();
+      updateUI();
+    });
+  </script>
+</body>
+</html>
